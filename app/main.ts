@@ -6,7 +6,12 @@ const server: net.Server = net.createServer((connection: net.Socket) => {
   // Handle connection
   connection.on("data", (data: Buffer) => {
     console.log(`Received data: ${data.toString()}`);
-    connection.write(`Echo: ${data.toString()}`);
+    const messageSize = Buffer.alloc(4);
+    messageSize.writeInt32BE(4);
+    const correlationId = Buffer.alloc(4);
+    correlationId.writeInt32BE(7);
+    const response = Buffer.concat([messageSize, correlationId]);
+    connection.write(response);
   });
 });
 
