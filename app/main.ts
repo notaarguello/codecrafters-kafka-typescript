@@ -23,7 +23,9 @@ class ResponseBody {
     constructor(
         requestHeader: RequestHeaderV2
     ) {
-        this.errorCode = (!(requestHeader.requestApiVersion in supportedVersions)) ? 0 : 35;
+        this.errorCode = supportedVersions.includes(requestHeader.requestApiVersion)
+            ? 0 
+            : 35;
     }
 }
 
