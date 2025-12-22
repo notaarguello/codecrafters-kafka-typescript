@@ -17,6 +17,16 @@ class RequestHeaderV2 {
     }
 }
 
+const supportedVersions = [0, 1, 2, 4]
+class ResponseBody {
+    public errorCode: number;
+    constructor(
+        requestHeader: RequestHeaderV2
+    ) {
+        this.errorCode = (!(requestHeader.requestApiVersion in supportedVersions)) ? 0 : 35;
+    }
+}
+
 /*
 abstract class KafkaMessageComponent {
     [key: string ]:  string| number | KafkaMessageComponent;
@@ -34,12 +44,19 @@ const server: net.Server = net.createServer((connection: net.Socket) => {
   // Handle connection
   connection.on("data", (data: Buffer) => {
     console.log(`Received data: ${data.toString()}`);
+    const requestHeader = new RequestHeaderV2(data);
+    const responseBody = new ResponseBody(requestHeader);
+    
     const messageSize = Buffer.alloc(4);
     messageSize.writeInt32BE(4);
-    const requestHeader = new RequestHeaderV2(data)
+    
     const correlationId = Buffer.alloc(4);
     correlationId.writeInt32BE(requestHeader.correlationId);
-    const response = Buffer.concat([messageSize, correlationId]);
+    
+    const errorCode = Buffer.alloc(2);
+    errorCode.writeInt16BE(responseBody.errorCode)
+
+    const response = Buffer.concat([messageSize, correlationId, errorCode]);
     connection.write(response);
   });
 });
