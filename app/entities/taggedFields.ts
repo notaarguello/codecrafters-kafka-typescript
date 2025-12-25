@@ -1,6 +1,7 @@
 import { UnsignedVarInt, CompactBytes } from "./primitives/scalar";
 import { PrimitiveStruct } from "./primitives/struct";
 import type { PrimitiveMap, StructSchema } from "./primitives/struct";
+import { CompactArray } from "./primitives/array";
 
 
 export interface TaggedFieldMap extends PrimitiveMap {
@@ -17,3 +18,4 @@ export class TaggedField extends PrimitiveStruct<TaggedFieldMap> {
         }
     };
 };
+export type TaggedFieldsSection = CompactArray<TaggedField>;
