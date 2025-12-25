@@ -76,52 +76,58 @@ export class NullableString extends ScalarPrimitive<string | null> {
 
 
 export class CompactBytes extends ScalarPrimitive<Buffer> {
+    // N+1 Rule:
+    // 0 = null
+    // 1 = empty buffer (size 0)
+    // >1 = (Value - 1) bytes
     protected _byteLength!: number;
     
     public get byteLength(): number {
         if (this._byteLength === undefined) {
-             return this.calculateSize(this.value);
+             const contentLen = this.value.length;
+             const headerLen = Varint.encode(contentLen + 1).length; // Length is (Length + 1)
+             return headerLen + contentLen;
         }
         return this._byteLength;
     }
 
-    public calculateSize(buf: Buffer): number {
-        const header = Varint.decode(buf, 0);
-        return header['bytes'] + header['value'];
-    }
-
     protected inputSlicer(buf: Buffer): Buffer {
-        this._byteLength = this.calculateSize(buf);
+        const header = Varint.decode(buf, 0);
+        const dataLen = (header.value === 0) ? 0 : header.value - 1;
+        
+        this._byteLength = header.bytes + dataLen;
         return buf.subarray(0, this._byteLength);
     }
 
     protected serializer(buf: Buffer): Buffer {
-        return buf
+        const header = Varint.decode(buf, 0);
+        const start = header.bytes;
+        const end = start + (header.value - 1);
+        return buf.subarray(start, end);
     }
 
     public toBuffer(): Buffer {
-        return this.value
+        // We must write the prefix!
+        const header = Varint.encode(this.value.length + 1); 
+        return Buffer.concat([header, this.value]);
     }
-};
+}
 
 
-export class UsignedVarInt extends ScalarPrimitive<number> {
+export class UnsignedVarInt extends ScalarPrimitive<number> {
     protected _byteLength!: number;
     
     public get byteLength(): number {
         if (this._byteLength === undefined) {
-             return this.calculateSize(Varint.encode(this.value));
+             return Varint.encode(this.value).length;
         }
         return this._byteLength;
     }
 
-    public calculateSize(buf: Buffer): number {
-        const header = Varint.decode(buf, 0);
-        return header['bytes'];
-    }
-
     protected inputSlicer(buf: Buffer): Buffer {
-        return buf;
+        const header = Varint.decode(buf, 0);
+        this._byteLength = header.bytes;
+        return buf.subarray(0, this._byteLength);
     }
 
     protected serializer(buf: Buffer): number {

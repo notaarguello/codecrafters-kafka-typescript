@@ -9,7 +9,7 @@ export class CompactArray<T extends Primitive> extends Primitive<T[]> {
         for (const val of this.value) {
             sum += val.byteLength;
         }
-        sum += Varint.encode(sum).byteLength
+        sum += Varint.encode(this.length + 1).byteLength
         return sum;
     }
 
@@ -30,21 +30,23 @@ export class CompactArray<T extends Primitive> extends Primitive<T[]> {
     }
 
     protected readFromBuffer(buf: Buffer): T[] {
-        const header = Varint.decode(buf, 0); // Read directly from buf
-        let offset = header['bytes'];
+        const header = Varint.decode(buf, 0);
+        const count = header.value - 1; // N+1 Rule: Count is (Value - 1)
+
+        if (count === 0) return [];
         
         const result: T[] = [];
-        for (let i = 0; i < header['value']; i++) {
+        let offset = header.bytes;
+        for (let i = 0; i < count; i++) {
             const item = new this.itemType(buf.subarray(offset));
             result.push(item);
             offset += item.byteLength;
         }
         return result;
-    };
+    }
 
     public toBuffer(): Buffer {
-        // Always use the actual array length for the buffer
-        const header = Varint.encode(this.length);
+        const header = Varint.encode(this.length + 1); // Encode Count + 1
         const items = this.value.map(v => v.toBuffer());
         return Buffer.concat([header, ...items]);
     }
