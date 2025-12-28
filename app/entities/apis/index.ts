@@ -1,6 +1,7 @@
 export {
     ApiKey,
     ApiKeys,
+    ApiVersionsRequestV4,
     ApiVersionsResponseV4
 } from "./apiVersions"
 
@@ -10,10 +11,11 @@ export {
     TopicResponse,
     TopicsResponse,
     Partitions,
-    DescribeTopicPartitions,
+    DescribeTopicPartitionsRequestV0,
     DescribeTopicPartitionsResponseV0,
 } from "./describeTopicPartitions"
 
 export {
+    type RequestBody,
     type ResponseBody
 } from "./registry"

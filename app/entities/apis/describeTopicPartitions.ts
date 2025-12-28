@@ -1,5 +1,7 @@
 import * as p from "../primitives";
 
+
+// Request
 interface TopicRequestMap extends p.PrimitiveMap {
     topicName: p.String;
     tagBuffer: p.TaggedFieldsSection
@@ -32,12 +34,16 @@ const describeTopicPartitionsRequestV0Schema = {
     tagBuffer: p.TaggedFieldsSection
 }
 
-export class DescribeTopicPartitions extends p.PrimitiveStruct<DescribeTopicPartitionsRequestV0Map> {
+export class DescribeTopicPartitionsRequestV0 extends p.PrimitiveStruct<DescribeTopicPartitionsRequestV0Map> {
     constructor(input: Buffer | p.StructInput<DescribeTopicPartitionsRequestV0Map>) {
         super(input, describeTopicPartitionsRequestV0Schema)
     }
 }
 
+
+// Response
+
+// Just a dumb stub for now
 export class Partitions extends p.CompactArray<p.UInt32B> {
     constructor(input: Buffer | p.ArrayInput<p.UInt32B>) {
         super([], p.UInt32B)

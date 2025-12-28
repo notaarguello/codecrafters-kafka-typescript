@@ -1,6 +1,20 @@
 import * as p from "../primitives";
 
 
+// Request
+
+
+interface ApiVersionsRequestMap extends p.PrimitiveMap {}
+const apiVersionsRequestSchema = {}
+
+// Just a dumb stub for now
+export class ApiVersionsRequestV4 extends p.PrimitiveStruct<ApiVersionsRequestMap> {
+    constructor(input: Buffer | p.StructInput<ApiVersionsRequestMap>) {
+        super({}, apiVersionsRequestSchema)
+    }
+}
+
+// Response
 interface ApiKeyMap extends p.PrimitiveMap {
     apiKey: p.UInt16B;
     minVersion: p.UInt16B;
