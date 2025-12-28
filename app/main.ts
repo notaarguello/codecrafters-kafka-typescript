@@ -25,7 +25,10 @@ const server: net.Server = net.createServer((connection: net.Socket) => {
     const requestApiKey = requestHeader.value.requestApiKey.value
     const requestCorrelationId = requestHeader.value.correlationId
     console.log("Requested Key:", requestApiKey);
-    console.log("Allowed Key:",apiKeys.value[0].value.apiKey.value);
+    console.log("Allowed Key:", apiKeys.value[0].value.apiKey.value);
+    console.log("Method returns:", apiKeys.isValidKey(requestApiKey));
+    const isEq = apiKeys.value[0].value.apiKey.value === requestApiKey;
+    console.log("isEq returns:", isEq);
     const errorCode = apiKeys.isValidKey(requestApiKey)? 0: 39;
     const responseMessage = new e.ApiVersionsResponseV4({
       errorCode: errorCode,
