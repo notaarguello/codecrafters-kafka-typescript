@@ -1,4 +1,3 @@
-// Export primitive base classes and utilities
 export {
   Primitive,
   type PrimitiveConstructor,
@@ -7,21 +6,23 @@ export {
   FixedLengthPrimitive,
 } from "./primitive";
 
-// Export scalar types
 export {
   UInt16B,
   UInt32B,
   UnsignedVarInt,
   CompactBytes,
-  NullableString
+  NullableString,
+  RawRemainder
 } from "./scalar";
 
-// Export array types
-export { CompactArray } from "./array";
+export { 
+  CompactArray,
+  type ArrayInput 
+} from "./array";
 
-// Export struct types and utilities
 export {
   PrimitiveStruct,
   type PrimitiveMap,
   type StructSchema,
+  type StructInput,
 } from "./struct";

@@ -6,19 +6,19 @@ interface TaggedFieldMap extends p.PrimitiveMap {
     data: p.CompactBytes;
 };
 
-
-export class TaggedField extends p.PrimitiveStruct<TaggedFieldMap> {
-    protected get schema(): p.StructSchema<TaggedFieldMap> {
-        return {
-            tag: p.UnsignedVarInt,
-            data: p.CompactBytes
-        }
-    };
+const taggedFieldSchema = {
+    tag: p.UnsignedVarInt,
+    data: p.CompactBytes
 };
 
+export class TaggedField extends p.PrimitiveStruct<TaggedFieldMap> {
+    constructor(input: Buffer | p.StructInput<TaggedFieldMap>) {
+        super(input, taggedFieldSchema);
+    }
+};
 
 export class TaggedFieldsSection extends p.CompactArray<TaggedField> {
-    constructor(input: TaggedField[] | Buffer) {
-        super(TaggedField, input);
+    constructor(input: Buffer | p.ArrayInput<TaggedField>) {
+        super(input, TaggedField);
     }
 }

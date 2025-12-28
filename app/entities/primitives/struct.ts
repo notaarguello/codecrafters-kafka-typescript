@@ -2,13 +2,43 @@ import { Primitive } from "./primitive"
 import type { PrimitiveConstructor } from "./primitive"
 
 
-export type PrimitiveMap = Record<string, Primitive<any>>;
+export type PrimitiveMap = Record<string, Primitive<any, any, any>>;
+
 export type StructSchema<T extends PrimitiveMap> = {
     [K in keyof T]: PrimitiveConstructor<T[K]>
 };
 
-export abstract class PrimitiveStruct<T extends PrimitiveMap> extends Primitive<T> {
-    protected abstract get schema(): StructSchema<T>;
+export type StructInput<T extends PrimitiveMap> = {
+    [K in keyof T]: T[K] | T[K]['value']
+};
+
+export abstract class PrimitiveStruct<T extends PrimitiveMap> extends Primitive<T, StructSchema<T>, StructInput<T>> {
+    
+    constructor(input: Buffer | StructInput<T>, schema: StructSchema<T>) {
+        super(input, schema);
+    }
+
+    protected get schema(): StructSchema<T> {
+        return this.context!;
+    }
+
+    protected cast(input: StructInput<T>, schema: StructSchema<T>): T {
+        const populated: any = {};
+        
+        for (const key in schema) {
+            // TS knows 'val' is Primitive | Raw Value
+            const val = input[key];
+            const Constructor = schema[key];
+
+            if (val instanceof Primitive) {
+                populated[key] = val;
+            } else {
+                populated[key] = new Constructor(val);
+            }
+        }
+        return populated;
+    }
+    
     public get byteLength(): number {
         let sum = 0;
         for (const key in this.schema) {
@@ -16,6 +46,7 @@ export abstract class PrimitiveStruct<T extends PrimitiveMap> extends Primitive<
         }
         return sum;
     }
+
     protected readFromBuffer(buf: Buffer): T {
         const result: any = {};
         let offset = 0;
@@ -37,5 +68,12 @@ export abstract class PrimitiveStruct<T extends PrimitiveMap> extends Primitive<
         }
         
         return Buffer.concat(buffers);
+    }
+    public toJSON(): StructInput<T> {
+        const result: any = {};
+        for (const key in this.value) {
+            result[key] = this.value[key].toJSON()
+        }
+        return result
     }
 };

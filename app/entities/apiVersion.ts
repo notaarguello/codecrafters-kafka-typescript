@@ -9,22 +9,29 @@ interface ApiKeyMap extends p.PrimitiveMap {
     tagBuffer: TaggedFieldsSection;
 };
 
+const apiKeySchema = {
+    apiKey: p.UInt16B,
+    minVersion: p.UInt16B,
+    maxVersion: p.UInt16B,
+    tagBuffer: TaggedFieldsSection
+}
 
-class ApiKey extends p.PrimitiveStruct<ApiKeyMap> {
-    protected get schema(): p.StructSchema<ApiKeyMap> {
-        return {
-            apiKey: p.UInt16B,
-            minVersion: p.UInt16B,
-            maxVersion: p.UInt16B,
-            tagBuffer: TaggedFieldsSection
-        }
+export class ApiKey extends p.PrimitiveStruct<ApiKeyMap> {
+    constructor (input: Buffer |  p.StructInput<ApiKeyMap>) {
+        super(input, apiKeySchema)
     }
 }
 
 
 export class ApiKeys extends p.CompactArray<ApiKey> {
-    constructor(input: ApiKey[]| Buffer) {
-        super(ApiKey, input)
+    constructor(input: Buffer | p.ArrayInput<ApiKey>) {
+        super(input, ApiKey)
+    }
+
+    public isValidKey(key: number): boolean {
+        return this.value.some(
+            (keyStruct) => { keyStruct.value.apiKey.value === key }
+        )
     }
 }
 
@@ -36,14 +43,16 @@ interface ApiVersionsResponseV4Map extends p.PrimitiveMap {
     tagBuffer: TaggedFieldsSection;
 };
 
+const apiVersionsResponseV4Schema = {
+    errorCode: p.UInt16B,
+    apiKeys: ApiKeys,
+    throttleTimeMs: p.UInt32B,
+    tagBuffer: TaggedFieldsSection
+}
+
 
 export class ApiVersionsResponseV4 extends p.PrimitiveStruct<ApiVersionsResponseV4Map> {
-    protected get schema(): p.StructSchema<ApiVersionsResponseV4Map> {
-        return {
-            errorCode: p.UInt16B,
-            apiKeys: ApiKeys,
-            throttleTimeMs: p.UInt32B,
-            tagBuffer: TaggedFieldsSection
-        }
+    constructor (input: Buffer |  p.StructInput<ApiVersionsResponseV4Map>) {
+        super(input, apiVersionsResponseV4Schema)
     }
 }

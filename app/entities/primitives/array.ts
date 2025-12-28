@@ -2,7 +2,20 @@ import { Primitive, Varint } from "./primitive";
 import type { PrimitiveConstructor } from "./primitive";
 
 
-export class CompactArray<T extends Primitive> extends Primitive<T[]> {
+export type ArrayInput<T extends Primitive<any, any, any>> = T[] | T['value'][];
+
+export class CompactArray<T extends Primitive<any, any, any>> extends Primitive<T[], PrimitiveConstructor<T>, ArrayInput<T>> {
+
+    constructor(
+        input: Buffer | ArrayInput<T>,
+        itemType: PrimitiveConstructor<T>
+    ) {
+        super(input, itemType);
+    };
+
+    protected get itemType(): PrimitiveConstructor<T> {
+            return this.context!;
+    };
 
     public get byteLength(): number {
         let sum = 0;
@@ -13,12 +26,12 @@ export class CompactArray<T extends Primitive> extends Primitive<T[]> {
         return sum;
     }
 
-    constructor(
-        private itemType: PrimitiveConstructor<T>,
-        input: T[] | Buffer
-    ) {
-        super(input);
-    };
+    protected cast(input: ArrayInput<T>, itemType: PrimitiveConstructor<T>): T[] {
+        return (input).map((item) => {
+            if (item instanceof Primitive) return item;
+            return new itemType(item);
+        });
+    }
 
     public get length(): number {
         return this.value.length;
@@ -49,5 +62,8 @@ export class CompactArray<T extends Primitive> extends Primitive<T[]> {
         const header = Varint.encode(this.length + 1); // Encode Count + 1
         const items = this.value.map(v => v.toBuffer());
         return Buffer.concat([header, ...items]);
+    }
+    public toJSON(): T[] {
+        return this.value.map(v => v.toJSON());
     }
 }

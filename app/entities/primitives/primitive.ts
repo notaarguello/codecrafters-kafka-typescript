@@ -4,20 +4,26 @@ export interface PrimitiveConstructor<P extends Primitive> {
 };
 
 
-export abstract class Primitive<T = any> {
+export abstract class Primitive<T = any, Ctx = void, Input = T>{
     public value!: T;
 
-    constructor(input: Buffer | T) {
+    constructor(input: Buffer | Input, protected context?: Ctx) {
         if (Buffer.isBuffer(input)) {
-            this.value = this.readFromBuffer(input);
+            this.value = this.readFromBuffer(input, context);
         } else {
-            // Direct logical value
-            this.value = input;
+            // We know 'input' is 'Input', passing it to cast
+            this.value = this.cast(input, context);
         };
     };
     public abstract get byteLength(): number;
-    protected abstract readFromBuffer(buf: Buffer): T;
+    protected abstract readFromBuffer(buf: Buffer, context?: Ctx): T;
+    protected cast(input: Input, context?: Ctx): T {
+        return input as unknown as T;
+    }
     public abstract toBuffer(): Buffer;
+    public toJSON(): any {
+        return this.value;
+    }
 };
 
 
@@ -50,9 +56,9 @@ export const Varint = {
 export abstract class ScalarPrimitive<T = any> extends Primitive<T> {
     protected abstract inputSlicer(buf: Buffer): Buffer;
     
-    protected abstract serializer(buf: Buffer): T;
+    protected abstract deserializer(buf: Buffer): T;
     protected readFromBuffer(buf: Buffer): T {
-        return this.serializer(this.inputSlicer(buf));
+        return this.deserializer(this.inputSlicer(buf));
     };
 };
 
@@ -68,11 +74,11 @@ export abstract class FixedLengthPrimitive<T = any> extends ScalarPrimitive<T> {
         return buf.subarray(0, this.fixedByteLength)
     };
     protected readFromBuffer(buf: Buffer): T {
-        return this.serializer(this.inputSlicer(buf));
+        return this.deserializer(this.inputSlicer(buf));
     };
-    protected abstract deserializer(buf: Buffer): Buffer;
+    protected abstract serializer(buf: Buffer): Buffer;
     public toBuffer(): Buffer {
         const buf = Buffer.alloc(this.fixedByteLength);
-        return this.deserializer(buf);
+        return this.serializer(buf);
     };
 };

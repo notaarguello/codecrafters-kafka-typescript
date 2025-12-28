@@ -1,14 +1,14 @@
-import { ScalarPrimitive, FixedLengthPrimitive, Varint } from "./primitive";
+import { ScalarPrimitive, FixedLengthPrimitive, Varint, Primitive} from "./primitive";
 
 
 export class UInt16B extends FixedLengthPrimitive<number> {
     protected get fixedByteLength(): number {
         return 2;
     }
-    protected serializer(buf: Buffer): number {
+    protected deserializer(buf: Buffer): number {
         return buf.readInt16BE(0)
     };
-    protected deserializer(buf: Buffer): Buffer {
+    protected serializer(buf: Buffer): Buffer {
         buf.writeUint16BE(this.value, 0);
         return buf
     }
@@ -18,10 +18,10 @@ export class UInt32B extends FixedLengthPrimitive<number> {
     protected get fixedByteLength(): number {
         return 4;
     }
-    protected serializer(buf: Buffer): number {
+    protected deserializer(buf: Buffer): number {
         return buf.readInt32BE(0)
     };
-    protected deserializer(buf: Buffer): Buffer {
+    protected serializer(buf: Buffer): Buffer {
         buf.writeUint32BE(this.value, 0);
         return buf
     }
@@ -54,7 +54,7 @@ export class NullableString extends ScalarPrimitive<string | null> {
         return buf.subarray(0, this._byteLength);
     }
 
-    protected serializer(buf: Buffer): string | null {
+    protected deserializer(buf: Buffer): string | null {
         const len = buf.readInt16BE(0);
         if (len === -1) return null;
         if (len === 0) return "";
@@ -99,7 +99,7 @@ export class CompactBytes extends ScalarPrimitive<Buffer> {
         return buf.subarray(0, this._byteLength);
     }
 
-    protected serializer(buf: Buffer): Buffer {
+    protected deserializer(buf: Buffer): Buffer {
         const header = Varint.decode(buf, 0);
         const start = header.bytes;
         const end = start + (header.value - 1);
@@ -130,7 +130,7 @@ export class UnsignedVarInt extends ScalarPrimitive<number> {
         return buf.subarray(0, this._byteLength);
     }
 
-    protected serializer(buf: Buffer): number {
+    protected deserializer(buf: Buffer): number {
         return Varint.decode(buf, 0)['value']
     }
 
@@ -138,3 +138,18 @@ export class UnsignedVarInt extends ScalarPrimitive<number> {
         return Varint.encode(this.value)
     }
 };
+
+export class RawRemainder extends Primitive<Buffer> {
+    public get byteLength(): number {
+        return this.value.length;
+    }
+
+    protected readFromBuffer(buf: Buffer): Buffer {
+        // Just take everything that is left!
+        return buf; 
+    }
+
+    public toBuffer(): Buffer {
+        return this.value;
+    }
+}
