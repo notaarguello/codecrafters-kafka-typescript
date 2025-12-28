@@ -2,7 +2,7 @@ export {
     ApiKey,
     ApiKeys,
     ApiVersionsResponseV4
-} from "./apiVersion";
+} from "./apiVersions";
 
 export {
     RequestHeaderV2,

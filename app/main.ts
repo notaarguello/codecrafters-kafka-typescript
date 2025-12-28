@@ -36,7 +36,7 @@ const server: net.Server = net.createServer((connection: net.Socket) => {
 
     const errorCode = apiKeys.isValidKey(requestApiKey, requestApiVersion)? 0: 35;
     
-    const responseMessage = new e.ApiVersionsResponseV4({
+    const responseBody = new e.ApiVersionsResponseV4({
       errorCode: errorCode,
       apiKeys: apiKeys,
       throttleTimeMs: 0,
@@ -48,7 +48,7 @@ const server: net.Server = net.createServer((connection: net.Socket) => {
         correlationId: requestCorrelationId,
         tagBuffer: []
       }),
-      message: responseMessage
+      body: responseBody
     })
 
     connection.write(response.toBuffer());
