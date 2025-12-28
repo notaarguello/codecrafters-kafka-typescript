@@ -39,7 +39,7 @@ export abstract class Message<
 
     public toBuffer(): Buffer {
         // Override toBuffer to automatically update messageSize before serialization.
-        const contentSize = this.value.header.byteLength + this.value.message.byteLength + this.value.messageSize.byteLength;
+        const contentSize = this.value.header.byteLength + this.value.message.byteLength ;
         this.value.messageSize.value = contentSize;
         return super.toBuffer();
     }
