@@ -27,7 +27,7 @@ const server: net.Server = net.createServer((connection: net.Socket) => {
     const requestApiVersion = requestHeader.value.requestApiVersion.value
     const requestCorrelationId = requestHeader.value.correlationId
 
-    const errorCode = apiKeys.isValidKey(requestApiKey, requestApiVersion)? 0: 39;
+    const errorCode = apiKeys.isValidKey(requestApiKey, requestApiVersion)? 0: 35;
     
     const responseMessage = new e.ApiVersionsResponseV4({
       errorCode: errorCode,
