@@ -27,7 +27,7 @@ const server: net.Server = net.createServer((connection: net.Socket) => {
     const requestCorrelationId = requestHeader.value.correlationId
 
     const errorCode = apiKeys.isValidKey(requestApiKey)? 0: 39;
-
+    
     const responseMessage = new e.ApiVersionsResponseV4({
       errorCode: errorCode,
       apiKeys: apiKeys,
@@ -36,10 +36,7 @@ const server: net.Server = net.createServer((connection: net.Socket) => {
     })
     
     const response = new e.ResponseV0({
-      header:  new e.ResponseHeaderV1({
-        correlationId: requestCorrelationId,
-        tagBuffer: []
-      }),
+      header:  new e.ResponseHeaderV0({correlationId: requestCorrelationId}),
       message: responseMessage
     })
 
