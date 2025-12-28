@@ -11,9 +11,16 @@ const apiVersionsKey = new e.ApiKey({
     tagBuffer: []
   }
 )
+const DescribeTopicPartitionsKey = new e.ApiKey({
+    apiKey: 75,
+    minVersion: 0,
+    maxVersion: 0,
+    tagBuffer: []
+  }
+)
 
 const apiKeys = new e.ApiKeys(
-    [apiVersionsKey]
+    [apiVersionsKey, DescribeTopicPartitionsKey]
 )
 
 const server: net.Server = net.createServer((connection: net.Socket) => {
