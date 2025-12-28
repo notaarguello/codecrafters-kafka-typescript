@@ -28,9 +28,13 @@ export class ApiKeys extends p.CompactArray<ApiKey> {
         super(input, ApiKey)
     }
 
-    public isValidKey(key: number): boolean {
+    public isValidKey(key: number, version: number): boolean {
         return this.value.some(
-            (keyStruct) => { return keyStruct.value.apiKey.value === key }
+            (keyStruct) => { return (
+                keyStruct.value.apiKey.value === key &&
+                keyStruct.value.minVersion.value <= version &&
+                keyStruct.value.maxVersion.value >= version
+        )}
         )
     }
 }
