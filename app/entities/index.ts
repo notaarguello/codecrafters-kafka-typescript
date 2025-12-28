@@ -6,7 +6,7 @@ export {
 
 export {
     RequestHeaderV2,
-    ResponseHeaderV0
+    ResponseHeaderV1
 } from "./messageHeader"
 
 export {

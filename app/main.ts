@@ -44,7 +44,10 @@ const server: net.Server = net.createServer((connection: net.Socket) => {
     })
     
     const response = new e.ResponseV0({
-      header:  new e.ResponseHeaderV0({correlationId: requestCorrelationId}),
+      header:  new e.ResponseHeaderV1({
+        correlationId: requestCorrelationId,
+        tagBuffer: []
+      }),
       message: responseMessage
     })
 

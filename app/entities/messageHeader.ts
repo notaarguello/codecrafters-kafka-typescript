@@ -1,4 +1,5 @@
 import * as p from "./primitives";
+import { TaggedFieldsSection } from "./taggedFieldsSection";
 
 
 interface RequestHeaderV2Map extends p.PrimitiveMap {
@@ -32,5 +33,20 @@ const responseV0HeaderSchema = {
 export class ResponseHeaderV0 extends p.PrimitiveStruct<ResponseHeaderV0Map> {
     constructor(input: Buffer | p.StructInput<ResponseHeaderV0Map>) {
         super(input, responseV0HeaderSchema)
+    }
+}
+
+interface ResponseHeaderV1Map extends p.PrimitiveMap {
+    correlationId: p.UInt32B;
+    tagBuffer: TaggedFieldsSection; // Mandatory for Flexible Responses
+}
+
+const responseV1HeaderSchema = {
+    correlationId: p.UInt32B,
+    tagBuffer: TaggedFieldsSection
+}
+export class ResponseHeaderV1 extends p.PrimitiveStruct<ResponseHeaderV1Map> {
+    constructor(input: Buffer | p.StructInput<ResponseHeaderV1Map>) {
+        super(input, responseV1HeaderSchema)
     }
 }
