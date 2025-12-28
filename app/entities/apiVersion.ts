@@ -30,7 +30,7 @@ export class ApiKeys extends p.CompactArray<ApiKey> {
 
     public isValidKey(key: number): boolean {
         return this.value.some(
-            (keyStruct) => { keyStruct.value.apiKey.value === key }
+            (keyStruct) => { return keyStruct.value.apiKey.value === key }
         )
     }
 }
