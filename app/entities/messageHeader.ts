@@ -4,14 +4,14 @@ import * as p from "./primitives";
 interface RequestHeaderV2Map extends p.PrimitiveMap {
     requestApiKey: p.UInt16B;
     requestApiVersion: p.UInt16B;
-    correlationId: p.UInt16B;
+    correlationId: p.UInt32B;
     clientId: p.NullableString;
 };
 
 const requestHeaderV2Schema = {
     requestApiKey: p.UInt16B,
     requestApiVersion: p.UInt16B,
-    correlationId: p.UInt16B,
+    correlationId: p.UInt32B,
     clientId: p.NullableString
 }
 
@@ -22,11 +22,11 @@ export class RequestHeaderV2 extends p.PrimitiveStruct<RequestHeaderV2Map> {
 }
 
 interface ResponseHeaderV0Map extends p.PrimitiveMap {
-    correlationId: p.UInt16B;
+    correlationId: p.UInt32B;
 }
 
 const responseV0HeaderSchema = {
-    correlationId: p.UInt16B
+    correlationId: p.UInt32B
 }
 
 export class ResponseHeaderV0 extends p.PrimitiveStruct<ResponseHeaderV0Map> {
