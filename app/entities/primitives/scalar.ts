@@ -1,6 +1,22 @@
 import { ScalarPrimitive, FixedLengthPrimitive, Varint, Primitive} from "./primitive";
 
 
+export class Int8B extends FixedLengthPrimitive<number> {
+    protected get fixedByteLength(): number {
+        return 1;
+    }
+
+    protected deserializer(buf: Buffer): number  {
+        const val = buf.readInt8(0);
+        return val;
+    }
+
+    protected serializer(buf: Buffer): Buffer {
+        buf.writeInt8(this.value, 0);
+        return buf;
+    }
+}
+
 export class UInt16B extends FixedLengthPrimitive<number> {
     protected get fixedByteLength(): number {
         return 2;
@@ -24,6 +40,94 @@ export class UInt32B extends FixedLengthPrimitive<number> {
     protected serializer(buf: Buffer): Buffer {
         buf.writeUint32BE(this.value, 0);
         return buf
+    }
+};
+
+export class Bool extends FixedLengthPrimitive<boolean> {
+    protected get fixedByteLength(): number {
+        return 1;
+    }
+
+    protected deserializer(buf: Buffer): boolean {
+        return buf.readUInt8(0) !== 0;
+    }
+
+    protected serializer(buf: Buffer): Buffer {
+        buf.writeUInt8(this.value ? 1 : 0, 0);
+        return buf;
+    }
+};
+
+// Define the Zero Buffer constant for comparison
+const UUID_ZERO = Buffer.alloc(16); // 16 bytes of zeros
+
+export class UUID extends FixedLengthPrimitive<string | null> {
+    protected get fixedByteLength(): number {
+        return 16;
+    }
+
+    protected deserializer(buf: Buffer): string | null {
+        if (buf.equals(UUID_ZERO)) {
+            return null;
+        }
+
+        const hex = buf.toString('hex');
+        // Format as 8-4-4-4-12
+        return [
+            hex.substring(0, 8),
+            hex.substring(8, 12),
+            hex.substring(12, 16),
+            hex.substring(16, 20),
+            hex.substring(20)
+        ].join('-');
+    }
+
+    protected serializer(buf: Buffer): Buffer {
+        if (this.value === null) {
+            UUID_ZERO.copy(buf);
+            return buf;
+        }
+
+        // Remove dashes and write hex
+        const hex = this.value.replace(/-/g, '');
+        const uuidBuf = Buffer.from(hex, 'hex');
+        uuidBuf.copy(buf);
+        return buf;
+    }
+};
+
+export class String extends ScalarPrimitive<string> {
+    protected _byteLength!: number;
+    
+    public get byteLength(): number {
+        if (this._byteLength === undefined) {
+             return this.calculateSize(this.value);
+        }
+        return this._byteLength;
+    }
+
+    private calculateSize(val: string): number {
+        return 2 + Buffer.byteLength(val, 'utf8');
+    }
+
+    protected inputSlicer(buf: Buffer): Buffer {
+        const len = buf.readInt16BE(0);
+        this._byteLength = 2 + len;
+        return buf.subarray(0, this._byteLength);
+    }
+
+    protected deserializer(buf: Buffer): string {
+        const len = buf.readInt16BE(0);
+        if (len === 0) return "";
+        return buf.toString('utf8', 2, 2 + len);
+    }
+
+    public toBuffer(): Buffer {
+        const lBuf = Buffer.alloc(2)
+        const sBuf = Buffer.from(this.value, 'utf8');
+
+        lBuf.writeInt16BE(sBuf.length, 0)
+        return Buffer.concat([lBuf, sBuf])
     }
 };
 

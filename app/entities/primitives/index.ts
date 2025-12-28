@@ -7,10 +7,14 @@ export {
 } from "./primitive";
 
 export {
+  Int8B,
   UInt16B,
   UInt32B,
   UnsignedVarInt,
   CompactBytes,
+  Bool,
+  UUID,
+  String,
   NullableString,
   RawRemainder
 } from "./scalar";
