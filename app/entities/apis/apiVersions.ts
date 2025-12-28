@@ -1,19 +1,18 @@
-import * as p from "./primitives";
-import { TaggedFieldsSection } from "./taggedFieldsSection";
+import * as p from "../primitives";
 
 
 interface ApiKeyMap extends p.PrimitiveMap {
     apiKey: p.UInt16B;
     minVersion: p.UInt16B;
     maxVersion: p.UInt16B;
-    tagBuffer: TaggedFieldsSection;
+    tagBuffer: p.TaggedFieldsSection;
 };
 
 const apiKeySchema = {
     apiKey: p.UInt16B,
     minVersion: p.UInt16B,
     maxVersion: p.UInt16B,
-    tagBuffer: TaggedFieldsSection
+    tagBuffer: p.TaggedFieldsSection
 }
 
 export class ApiKey extends p.PrimitiveStruct<ApiKeyMap> {
@@ -44,14 +43,14 @@ interface ApiVersionsResponseV4Map extends p.PrimitiveMap {
     errorCode: p.UInt16B;
     apiKeys: ApiKeys;
     throttleTimeMs: p.UInt32B;
-    tagBuffer: TaggedFieldsSection;
+    tagBuffer: p.TaggedFieldsSection;
 };
 
 const apiVersionsResponseV4Schema = {
     errorCode: p.UInt16B,
     apiKeys: ApiKeys,
     throttleTimeMs: p.UInt32B,
-    tagBuffer: TaggedFieldsSection
+    tagBuffer: p.TaggedFieldsSection
 }
 
 

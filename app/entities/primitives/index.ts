@@ -30,3 +30,13 @@ export {
   type StructSchema,
   type StructInput,
 } from "./struct";
+
+export {
+  TaggedField,
+  TaggedFieldsSection
+} from "./taggedFieldsSection"
+
+export {
+  type MessageInput,
+  Message
+} from "./message"

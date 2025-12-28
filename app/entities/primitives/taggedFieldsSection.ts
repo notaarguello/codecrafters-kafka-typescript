@@ -1,4 +1,4 @@
-import * as p from "./primitives";
+import * as p from ".";
 
 
 interface TaggedFieldMap extends p.PrimitiveMap {

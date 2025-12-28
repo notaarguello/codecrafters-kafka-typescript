@@ -2,22 +2,15 @@ export {
     ApiKey,
     ApiKeys,
     ApiVersionsResponseV4
-} from "./apiVersions";
+} from "./apis/apiVersions";
+
 
 export {
     RequestHeaderV2,
-    ResponseHeaderV1
-} from "./messageHeader"
-
-export {
+    ResponseHeaderV1,
     RequestV2,
     ResponseV0,
-} from "./message"
-
-export {
-    TaggedFieldsSection,
-    TaggedField
-} from "./taggedFieldsSection"
+} from "./primitives/message"
 
 export {
   Int8B,
@@ -29,5 +22,7 @@ export {
   UUID,
   String,
   NullableString,
-  RawRemainder
+  RawRemainder,
+  TaggedFieldsSection,
+  TaggedField
 } from "./primitives"

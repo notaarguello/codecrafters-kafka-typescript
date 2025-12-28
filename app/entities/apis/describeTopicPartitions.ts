@@ -1,14 +1,13 @@
-import * as p from "./primitives";
-import { TaggedFieldsSection } from "./taggedFieldsSection";
+import * as p from "../primitives";
 
 interface TopicRequestMap extends p.PrimitiveMap {
     topicName: p.String;
-    tagBuffer: TaggedFieldsSection
+    tagBuffer: p.TaggedFieldsSection
 }
 
 const topicRequestSchema = {
     topicName: p.String,
-    tagBuffer: TaggedFieldsSection
+    tagBuffer: p.TaggedFieldsSection
 }
 
 export class TopicRequest extends p.PrimitiveStruct<TopicRequestMap> {
@@ -25,12 +24,12 @@ export class TopicsRequest extends p.CompactArray<TopicRequest> {
 
 interface DescribeTopicPartitionsRequestV0Map extends p.PrimitiveMap {
     topics: TopicsRequest;
-    tagBuffer: TaggedFieldsSection;
+    tagBuffer: p.TaggedFieldsSection;
 }
 
 const describeTopicPartitionsRequestV0Schema = {
     topics: TopicsRequest,
-    tagBuffer: TaggedFieldsSection
+    tagBuffer: p.TaggedFieldsSection
 }
 
 export class DescribeTopicPartitions extends p.PrimitiveStruct<DescribeTopicPartitionsRequestV0Map> {
@@ -58,7 +57,7 @@ const topicResponseSchema = {
     isInternal: p.Bool,
     partitions: Partitions,
     topicAuthorizedOperations: p.UInt32B,
-    tagBuffer: TaggedFieldsSection
+    tagBuffer: p.TaggedFieldsSection
 }
 
 export class TopicResponse extends p.PrimitiveStruct<TopicResponseMap> {
@@ -77,14 +76,14 @@ interface DescribeTopicPartitionsResponseV0Map extends p.PrimitiveMap {
     throttleTimeMs: p.UInt32B;
     topics: TopicsResponse;
     nextCursor: p.Int8B;
-    tagBuffer: TaggedFieldsSection;
+    tagBuffer: p.TaggedFieldsSection;
 }
 
 const DescribeTopicPartitionsResponseV0Schema = {
     throttleTimeMs: p.UInt32B,
     topics: TopicsResponse,
     nextCursor: p.Int8B,
-    tagBuffer: TaggedFieldsSection
+    tagBuffer: p.TaggedFieldsSection
 }
 
 export class DescribeTopicPartitionsResponseV0 extends p.PrimitiveStruct<DescribeTopicPartitionsResponseV0Map> {
