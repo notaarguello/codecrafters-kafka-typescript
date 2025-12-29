@@ -8,16 +8,24 @@ export {
 
 export {
   Int8B,
+  Int16B,
+  Int32B,
+  Int64B,
   UInt16B,
   UInt32B,
-  UnsignedVarInt,
-  CompactBytes,
   Bool,
-  UUID,
+  UUID
+} from "./fixedLengthScalar";
+
+export {
   CompactString,
   NullableString,
+  CompactBytes,
+  UnsignedVarInt,
+  SignedVarint,
+  VarBytes,
   RawRemainder
-} from "./scalar";
+} from "./varLengthScalar";
 
 export { 
   ArrayOf,
