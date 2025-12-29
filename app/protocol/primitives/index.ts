@@ -14,7 +14,7 @@ export {
   CompactBytes,
   Bool,
   UUID,
-  String,
+  CompactString,
   NullableString,
   RawRemainder
 } from "./scalar";

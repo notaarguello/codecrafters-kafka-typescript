@@ -4,12 +4,12 @@ import { ApiKey } from "./apiVersions";
 
 // Request
 interface TopicRequestMap extends p.PrimitiveMap {
-    topicName: p.String;
+    topicName: p.CompactString;
     tagBuffer: p.TaggedFieldsSection
 }
 
 const topicRequestSchema = {
-    topicName: p.String,
+    topicName: p.CompactString,
     tagBuffer: p.TaggedFieldsSection
 }
 
@@ -54,12 +54,12 @@ export class Partitions extends p.CompactArray<p.UInt32B> {
 
 interface TopicResponseMap extends p.PrimitiveMap {
     errorCode: p.UInt16B;
-    topicName: p.String;
+    topicName: p.CompactString;
 }
 
 const topicResponseSchema = {
     errorCode: p.UInt16B,
-    topicName: p.String,
+    topicName: p.CompactString,
     topicId: p.UUID,
     isInternal: p.Bool,
     partitions: Partitions,

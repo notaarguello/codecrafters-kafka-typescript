@@ -1,5 +1,5 @@
 import * as pt from "../protocol"
-import { responseHeader } from "./responseHeader"
+
 
 export function describeTopicPartitionsApi(request: pt.RequestV2<pt.DescribeTopicPartitionsRequestV0>):  pt.DescribeTopicPartitionsResponseV0 {
     const errorCode = 3;

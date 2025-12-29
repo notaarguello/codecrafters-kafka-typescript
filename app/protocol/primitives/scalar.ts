@@ -96,7 +96,7 @@ export class UUID extends FixedLengthPrimitive<string | null> {
     }
 };
 
-export class String extends ScalarPrimitive<string> {
+export class CompactString extends ScalarPrimitive<string> {
     protected _byteLength!: number;
     
     public get byteLength(): number {
@@ -107,29 +107,39 @@ export class String extends ScalarPrimitive<string> {
     }
 
     private calculateSize(val: string): number {
-        return 2 + Buffer.byteLength(val, 'utf8');
+        const len = Buffer.byteLength(val, 'utf8');
+        // N+1 Rule: We store (Length + 1)
+        const headerLen = Varint.encode(len + 1).length; 
+        return headerLen + len;
     }
 
     protected inputSlicer(buf: Buffer): Buffer {
-        const len = buf.readInt16BE(0);
-        this._byteLength = 2 + len;
+        const header = Varint.decode(buf, 0);
+        // N+1 Rule: Actual length is (Value - 1)
+        const len = Math.max(0, header.value - 1);
+        
+        this._byteLength = header.bytes + len;
         return buf.subarray(0, this._byteLength);
     }
 
     protected deserializer(buf: Buffer): string {
-        const len = buf.readInt16BE(0);
-        if (len === 0) return "";
-        return buf.toString('utf8', 2, 2 + len);
+        const header = Varint.decode(buf, 0);
+        const len = header.value - 1;
+        
+        if (len <= 0) return "";
+        
+        // Read string after the varint header
+        return buf.toString('utf8', header.bytes, header.bytes + len);
     }
 
     public toBuffer(): Buffer {
-        const lBuf = Buffer.alloc(2)
         const sBuf = Buffer.from(this.value, 'utf8');
-
-        lBuf.writeInt16BE(sBuf.length, 0)
-        return Buffer.concat([lBuf, sBuf])
+        // N+1 Rule: Encode (Length + 1)
+        const header = Varint.encode(sBuf.length + 1);
+        
+        return Buffer.concat([header, sBuf]);
     }
-};
+}
 
 
 export class NullableString extends ScalarPrimitive<string | null> {
