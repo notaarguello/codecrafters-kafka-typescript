@@ -98,11 +98,3 @@ export class DescribeTopicPartitionsResponseV0 extends p.PrimitiveStruct<Describ
         super(input, DescribeTopicPartitionsResponseV0Schema)
     }
 }
-
-export const DescribeTopicPartitionsKey = new ApiKey({
-    apiKey: 75,
-    minVersion: 0,
-    maxVersion: 0,
-    tagBuffer: []
-  }
-)

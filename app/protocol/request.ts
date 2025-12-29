@@ -6,13 +6,15 @@ interface RequestHeaderV2Map extends p.PrimitiveMap {
     requestApiVersion: p.UInt16B;
     correlationId: p.UInt32B;
     clientId: p.NullableString;
+    tagBuffer: p.TaggedFieldsSection
 };
 
 const requestHeaderV2Schema = {
     requestApiKey: p.UInt16B,
     requestApiVersion: p.UInt16B,
     correlationId: p.UInt32B,
-    clientId: p.NullableString
+    clientId: p.NullableString,
+    tagBuffer: p.TaggedFieldsSection
 }
 
 export class RequestHeaderV2 extends p.PrimitiveStruct<RequestHeaderV2Map> {
