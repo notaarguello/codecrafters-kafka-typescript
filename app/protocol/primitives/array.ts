@@ -2,6 +2,15 @@ import { Primitive, Varint } from "./primitive";
 import type { PrimitiveConstructor } from "./primitive";
 
 
+export function ArrayOf<T extends Primitive<any, any, any>>(ItemType: PrimitiveConstructor<T>) {
+    return class BoundCompactArray extends CompactArray<T> {
+        constructor(input: Buffer | ArrayInput<T>) {
+            // Pass the input AND the bound ItemType to the super constructor
+            super(input, ItemType);
+        }
+    };
+}
+
 export type ArrayInput<T extends Primitive<any, any, any>> = T[] | T['value'][];
 
 export class CompactArray<T extends Primitive<any, any, any>> extends Primitive<T[], PrimitiveConstructor<T>, ArrayInput<T>> {

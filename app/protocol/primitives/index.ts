@@ -20,6 +20,7 @@ export {
 } from "./scalar";
 
 export { 
+  ArrayOf,
   CompactArray,
   type ArrayInput 
 } from "./array";
