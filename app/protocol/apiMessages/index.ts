@@ -7,10 +7,8 @@ export {
 
 export {
     TopicRequest,
-    TopicsRequest,
     TopicResponse,
-    TopicsResponse,
-    Partitions,
+    Partition,
     DescribeTopicPartitionsRequestV0,
     DescribeTopicPartitionsResponseV0,
 } from "./describeTopicPartitions"

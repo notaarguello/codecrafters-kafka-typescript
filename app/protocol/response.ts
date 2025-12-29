@@ -1,34 +1,16 @@
 import * as p from "./primitives";
 import * as apis from  "./apiMessages"
 
-interface ResponseHeaderV0Map extends p.PrimitiveMap {
-    correlationId: p.UInt32B;
-}
-
-const responseV0HeaderSchema = {
+export const ResponseHeaderV0 = p.StructOf({
     correlationId: p.UInt32B
-}
+});
+export type ResponseHeaderV0 = InstanceType<typeof ResponseHeaderV0>;
 
-export class ResponseHeaderV0 extends p.PrimitiveStruct<ResponseHeaderV0Map> {
-    constructor(input: Buffer | p.StructInput<ResponseHeaderV0Map>) {
-        super(input, responseV0HeaderSchema)
-    }
-}
-
-interface ResponseHeaderV1Map extends p.PrimitiveMap {
-    correlationId: p.UInt32B;
-    tagBuffer: p.TaggedFieldsSection;
-}
-
-const responseV1HeaderSchema = {
+export const ResponseHeaderV1 = p.StructOf({
     correlationId: p.UInt32B,
     tagBuffer: p.TaggedFieldsSection
-}
-export class ResponseHeaderV1 extends p.PrimitiveStruct<ResponseHeaderV1Map> {
-    constructor(input: Buffer | p.StructInput<ResponseHeaderV1Map>) {
-        super(input, responseV1HeaderSchema)
-    }
-}
+});
+export type ResponseHeaderV1 = InstanceType<typeof ResponseHeaderV1>;
 
 export type ResponseBodyConstructor<T extends apis.ResponseBody<any>> = p.PrimitiveConstructor<T>;
 

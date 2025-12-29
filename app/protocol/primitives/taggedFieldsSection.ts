@@ -1,21 +1,10 @@
 import * as p from ".";
 
-
-interface TaggedFieldMap extends p.PrimitiveMap {
-    tag: p.UnsignedVarInt;
-    data: p.CompactBytes;
-};
-
-const taggedFieldSchema = {
+export const TaggedField = p.StructOf({
     tag: p.UnsignedVarInt,
     data: p.CompactBytes
-};
-
-export class TaggedField extends p.PrimitiveStruct<TaggedFieldMap> {
-    constructor(input: Buffer | p.StructInput<TaggedFieldMap>) {
-        super(input, taggedFieldSchema);
-    }
-};
+});
+export type TaggedField = InstanceType<typeof TaggedField>;
 
 export class TaggedFieldsSection extends p.CompactArray<TaggedField> {
     constructor(input: Buffer | p.ArrayInput<TaggedField>) {
