@@ -7,7 +7,6 @@ export function describeTopicPartitionsApi(request: pt.RequestV2<pt.DescribeTopi
     const errorCode = 3;
     const topicId = '00000000-0000-0000-0000-000000000000';
     const isInternal = false;
-    const partitionsArray = new pt.Partitions([]);
     const topicAuthorizedOperations = 0
     const topics = requestTopics.map(
         (topic: pt.TopicRequest) => {
@@ -17,7 +16,7 @@ export function describeTopicPartitionsApi(request: pt.RequestV2<pt.DescribeTopi
                     topicName: topic.value.topicName,
                     topicId: topicId,
                     isInternal: isInternal,
-                    partitions: partitionsArray,
+                    partitions: [],
                     topicAuthorizedOperations: topicAuthorizedOperations,
                     tagBuffer: []
                 }

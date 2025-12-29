@@ -6,6 +6,8 @@
     "dev": "bun run app/main.ts"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "@types/node": "^25.0.3",
+    "typescript": "^5.9.3"
   }
 }
