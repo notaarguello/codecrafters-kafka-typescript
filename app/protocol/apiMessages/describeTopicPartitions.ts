@@ -19,19 +19,13 @@ export class TopicRequest extends p.PrimitiveStruct<TopicRequestMap> {
     }
 }
 
-export class TopicsRequest extends p.CompactArray<TopicRequest> {
-    constructor(input: Buffer | p.ArrayInput<TopicRequest>) {
-        super(input, TopicRequest)
-    }
-}
-
 interface DescribeTopicPartitionsRequestV0Map extends p.PrimitiveMap {
-    topics: TopicsRequest;
+    topics: p.CompactArray<TopicRequest>;
     tagBuffer: p.TaggedFieldsSection;
 }
 
 const describeTopicPartitionsRequestV0Schema = {
-    topics: TopicsRequest,
+    topics: p.ArrayOf(TopicRequest),
     tagBuffer: p.TaggedFieldsSection
 }
 
@@ -77,21 +71,14 @@ export class Partition extends p.PrimitiveStruct<PartitionMap> {
     }
 }
 
-export class Partitions extends p.CompactArray<p.UInt32B> {
-    constructor(input: Buffer | p.ArrayInput<p.UInt32B>) {
-        super([], p.UInt32B)
-    }
-}
-
-
 interface TopicResponseMap extends p.PrimitiveMap {
     errorCode: p.UInt16B;
     topicName: p.CompactString;
     topicId: p.UUID;
     isInternal: p.Bool;
-    partitions: Partitions;
+    partitions: p.CompactArray<Partition>;
     topicAuthorizedOperations: p.UInt32B;
-    tagBuffer: p.TaggedFieldsSection    
+    tagBuffer: p.TaggedFieldsSection
 }
 
 const topicResponseSchema = {
@@ -99,7 +86,7 @@ const topicResponseSchema = {
     topicName: p.CompactString,
     topicId: p.UUID,
     isInternal: p.Bool,
-    partitions: Partitions,
+    partitions: p.ArrayOf(Partition),
     topicAuthorizedOperations: p.UInt32B,
     tagBuffer: p.TaggedFieldsSection
 }
@@ -110,22 +97,16 @@ export class TopicResponse extends p.PrimitiveStruct<TopicResponseMap> {
     }
 }
 
-export class TopicsResponse extends p.CompactArray<TopicResponse> {
-    constructor(input: Buffer | p.ArrayInput<TopicResponse>) {
-        super(input, TopicResponse)
-    }
-}
-
 interface DescribeTopicPartitionsResponseV0Map extends p.PrimitiveMap {
     throttleTimeMs: p.UInt32B;
-    topics: TopicsResponse;
+    topics: p.CompactArray<TopicResponse>;
     nextCursor: p.Int8B;
     tagBuffer: p.TaggedFieldsSection;
 }
 
 const DescribeTopicPartitionsResponseV0Schema = {
     throttleTimeMs: p.UInt32B,
-    topics: TopicsResponse,
+    topics: p.ArrayOf(TopicResponse),
     nextCursor: p.Int8B,
     tagBuffer: p.TaggedFieldsSection
 }
