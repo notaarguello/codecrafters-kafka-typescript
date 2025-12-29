@@ -67,11 +67,3 @@ export class ApiVersionsResponseV4 extends b.ResponseBody<ApiVersionsResponseV4M
         super(input, apiVersionsResponseV4Schema)
     }
 }
-
-export const apiVersionsKey = new ApiKey({
-    apiKey: 18,
-    minVersion: 0,
-    maxVersion: 4,
-    tagBuffer: []
-  }
-)

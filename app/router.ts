@@ -10,21 +10,25 @@ export function router(request: Buffer): pt.ResponseV1<pt.ResponseBody<any>> {
     const apiKey = parsedRequest.value.header.value.requestApiKey.value
     const requestHeader = parsedRequest.value.header;
     const requestCorrelationId = requestHeader.value.correlationId;
-    const header = new pt.ResponseHeaderV1({
-            correlationId: requestCorrelationId,
-            tagBuffer: []
-            })
+    let header: pt.ResponseHeaderV0 | pt.ResponseHeaderV1
     let BodyCtor: pt.ResponseBodyConstructor<any>;
     let body: pt.ResponseBody<any>;
     switch (apiKey) {
         case 75:
             BodyCtor = pt.DescribeTopicPartitionsResponseV0
             body = describeTopicPartitionsApi(parsedRequest)
+            header = new pt.ResponseHeaderV1({
+                correlationId: requestCorrelationId,
+                tagBuffer: []
+            })
             break;
         default:
             // Use ApiKey as default (unknown should go here)
             BodyCtor = pt.ApiVersionsResponseV4
             body = apiVersionsApi(parsedRequest)
+            header = new pt.ResponseHeaderV0({
+                correlationId: requestCorrelationId
+            })
             break;
     }
     return new pt.ResponseV1({

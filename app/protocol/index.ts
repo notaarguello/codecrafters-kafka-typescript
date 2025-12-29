@@ -23,6 +23,7 @@ export {
 } from "./request"
 
 export {
+  ResponseHeaderV0,
   ResponseV1,
   ResponseHeaderV1,
   type ResponseBodyConstructor
