@@ -26,8 +26,10 @@ export {
 } from "./array";
 
 export {
+  StructOf,
   PrimitiveStruct,
   type PrimitiveMap,
+  type SchemaRecord,
   type StructSchema,
   type StructInput,
 } from "./struct";

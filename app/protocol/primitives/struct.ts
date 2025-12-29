@@ -2,6 +2,7 @@ import { Primitive } from "./primitive"
 import type { PrimitiveConstructor } from "./primitive"
 
 
+// Given PrimitiveMap (instances), produce constructor types
 export type PrimitiveMap = Record<string, Primitive<any, any, any>>;
 
 export type StructSchema<T extends PrimitiveMap> = {
@@ -77,3 +78,19 @@ export abstract class PrimitiveStruct<T extends PrimitiveMap> extends Primitive<
         return result
     }
 };
+
+
+// Given constructors, produce instance types 
+export type SchemaRecord = Record<string, PrimitiveConstructor<any>>;
+
+type InferMap<S extends SchemaRecord> = {
+    [K in keyof S]: InstanceType<S[K]>
+};
+
+export function StructOf<S extends SchemaRecord>(schema: S) {
+    return class BoundStruct extends PrimitiveStruct<InferMap<S>> {
+        constructor(input: Buffer | StructInput<InferMap<S>>) {
+            super(input, schema as StructSchema<InferMap<S>>);
+        }
+    };
+}
