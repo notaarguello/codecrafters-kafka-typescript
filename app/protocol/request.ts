@@ -1,4 +1,5 @@
 import * as p from "./primitives";
+import * as apis from  "./apiMessages"
 
 interface RequestHeaderV2Map extends p.PrimitiveMap {
     requestApiKey: p.UInt16B;
@@ -19,10 +20,13 @@ export class RequestHeaderV2 extends p.PrimitiveStruct<RequestHeaderV2Map> {
         super(input, requestHeaderV2Schema)
     }
 }
+export type RequestBodyConstructor<T extends apis.RequestBody<any>> = p.PrimitiveConstructor<T>;
 
-// We are not parsing the body for now (using p.RawRemainder instead)
-export class RequestV2 extends p.Message<RequestHeaderV2, p.RawRemainder> {
-    constructor(input: Buffer | p.MessageInput<RequestHeaderV2, p.RawRemainder>) {
-        super(input, RequestHeaderV2, p.RawRemainder);
+export class RequestV2<T extends apis.RequestBody<any>> extends p.Message<RequestHeaderV2, T> {
+    constructor(
+        input: p.MessageInput<RequestHeaderV2, T>,
+        BodyClass: RequestBodyConstructor<T> 
+    ) {
+        super(input, RequestHeaderV2, BodyClass);
     }
 }

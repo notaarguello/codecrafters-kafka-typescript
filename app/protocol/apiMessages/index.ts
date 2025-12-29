@@ -18,4 +18,6 @@ export {
 export {
     type RequestBody,
     type ResponseBody
-} from "./registry"
+} from "./bases"
+
+export { UnknownRequest } from "./unknown"

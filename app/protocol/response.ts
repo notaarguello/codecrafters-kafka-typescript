@@ -1,5 +1,5 @@
 import * as p from "./primitives";
-import * as apis from  "./apis"
+import * as apis from  "./apiMessages"
 
 interface ResponseHeaderV0Map extends p.PrimitiveMap {
     correlationId: p.UInt32B;
@@ -17,7 +17,7 @@ export class ResponseHeaderV0 extends p.PrimitiveStruct<ResponseHeaderV0Map> {
 
 interface ResponseHeaderV1Map extends p.PrimitiveMap {
     correlationId: p.UInt32B;
-    tagBuffer: p.TaggedFieldsSection; // Mandatory for Flexible Responses
+    tagBuffer: p.TaggedFieldsSection;
 }
 
 const responseV1HeaderSchema = {
@@ -30,11 +30,14 @@ export class ResponseHeaderV1 extends p.PrimitiveStruct<ResponseHeaderV1Map> {
     }
 }
 
+export type ResponseBodyConstructor<T extends apis.ResponseBody<any>> = p.PrimitiveConstructor<T>;
 
-export class ResponseV0 extends p.Message<ResponseHeaderV0, apis.ResponseBody> {
-    constructor(input: p.MessageInput<ResponseHeaderV0, apis.ResponseBody>) {
-        // if input = apiVersions then apiVersions if input = describeTopicPartitions then ...
-        super(input, ResponseHeaderV0, apis.ApiVersionsResponseV4);
+export class ResponseV1<T extends apis.ResponseBody<any>> extends p.Message<ResponseHeaderV1, T> {
+    constructor(
+        input: p.MessageInput<ResponseHeaderV1, T> | { header: ResponseHeaderV1, body: T },
+        BodyClass: ResponseBodyConstructor<T> 
+    ) {
+        super(input, ResponseHeaderV1, BodyClass);
     }
 }
 

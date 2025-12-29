@@ -1,5 +1,5 @@
 
-export interface PrimitiveConstructor<P extends Primitive> {
+export interface PrimitiveConstructor<P extends Primitive<any, any, any>> {
     new (input: Buffer | any): P;
 };
 

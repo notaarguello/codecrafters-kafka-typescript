@@ -1,5 +1,5 @@
 import * as p from ".";
-import { ApiVersionsResponseV4 } from "../apis/apiVersions";
+import { ApiVersionsResponseV4 } from "../apiMessages/apiVersions";
 
 interface MessageMap<
     TH extends p.Primitive<any, any, any>, 
