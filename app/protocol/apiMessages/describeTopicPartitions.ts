@@ -45,6 +45,38 @@ export class DescribeTopicPartitionsRequestV0 extends p.PrimitiveStruct<Describe
 // Response
 
 // Just a dumb stub for now
+interface PartitionMap extends p.PrimitiveMap {
+    errorCode: p.UInt16B;
+    partitionIndex: p.UInt32B;
+    leaderId: p.UInt32B;
+    leaderEpoch: p.UInt32B;
+    replicaNodes: p.CompactArray<p.UInt32B>;
+    isrNodes: p.CompactArray<p.UInt32B>;
+    eligibleLeaderReplicas: p.CompactArray<p.UInt32B>;
+    lastKnownElr: p.CompactArray<p.UInt32B>;
+    offlineReplicas: p.CompactArray<p.UInt32B>;
+    tagBuffer: p.TaggedFieldsSection;
+}
+
+const PartitionSchema = {
+    errorCode: p.UInt16B,
+    partitionIndex: p.UInt32B,
+    leaderId: p.UInt32B,
+    leaderEpoch: p.UInt32B,
+    replicaNodes: p.ArrayOf(p.UInt32B),
+    isrNodes: p.ArrayOf(p.UInt32B),
+    eligibleLeaderReplicas: p.ArrayOf(p.UInt32B),
+    lastKnownElr: p.ArrayOf(p.UInt32B),
+    offlineReplicas: p.ArrayOf(p.UInt32B),
+    tagBuffer: p.TaggedFieldsSection
+}
+
+export class Partition extends p.PrimitiveStruct<PartitionMap> {
+    constructor(input: Buffer | p.StructInput<PartitionMap>) {
+        super(input, PartitionSchema)
+    }
+}
+
 export class Partitions extends p.CompactArray<p.UInt32B> {
     constructor(input: Buffer | p.ArrayInput<p.UInt32B>) {
         super([], p.UInt32B)
@@ -55,6 +87,11 @@ export class Partitions extends p.CompactArray<p.UInt32B> {
 interface TopicResponseMap extends p.PrimitiveMap {
     errorCode: p.UInt16B;
     topicName: p.CompactString;
+    topicId: p.UUID;
+    isInternal: p.Bool;
+    partitions: Partitions;
+    topicAuthorizedOperations: p.UInt32B;
+    tagBuffer: p.TaggedFieldsSection    
 }
 
 const topicResponseSchema = {
