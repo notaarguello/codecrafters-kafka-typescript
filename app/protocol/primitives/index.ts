@@ -27,10 +27,12 @@ export {
   RawRemainder
 } from "./varLengthScalar";
 
-export { 
+export {
   ArrayOf,
   CompactArray,
-  type ArrayInput 
+  Int32Array,
+  Int32ArrayOf,
+  type ArrayInput
 } from "./array";
 
 export {

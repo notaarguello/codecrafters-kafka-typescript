@@ -1,5 +1,7 @@
 export {
-    RecordBatchHeader
+    RecordBatchHeader,
+    RecordBatch,
+    RecordBatchArray
 } from "./recordBatch";
 
 export {
