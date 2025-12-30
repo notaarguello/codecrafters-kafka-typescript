@@ -1,8 +1,5 @@
 import * as p from "../primitives";
-import { RecordValueHeader } from "./recordValueHeader";
-import { RecordValue } from "./bases";
-import { UnknownRecordValue } from "./unknown";
-
+import { RecordValueField } from "./recordValueField";
 
 interface RecordMap extends p.PrimitiveMap {
     length: p.SignedVarint;
@@ -10,9 +7,7 @@ interface RecordMap extends p.PrimitiveMap {
     timestampDelta: p.SignedVarint;
     offsetDelta: p.SignedVarint;
     key: p.VarBytes;
-    valueLength: p.SignedVarint;
-    valueHeader: RecordValueHeader;
-    value: RecordValue<any>;
+    recordValue: RecordValueField;
     headersCount: p.SignedVarint;
 }
 
@@ -22,41 +17,17 @@ const recordSchema = {
     timestampDelta: p.SignedVarint,
     offsetDelta: p.SignedVarint,
     key: p.VarBytes,
-    valueLength: p.SignedVarint,
-    valueHeader: RecordValueHeader,
-    value: UnknownRecordValue, 
+    recordValue: RecordValueField,
     headersCount: p.SignedVarint,
 };
 
-
 export class Record extends p.PrimitiveStruct<RecordMap> {
-    
     constructor(input: Buffer | p.StructInput<RecordMap>) {
         super(input, recordSchema);
     }
 
-    protected resolveConstructor(key: keyof RecordMap, context: p.StructInput<RecordMap> | Partial<RecordMap>): p.PrimitiveConstructor<any> | undefined {
-        if (key === 'value') {
-            const header = context.valueHeader;
-
-            let typeCode: number;
-            if (header instanceof p.Primitive) {
-                typeCode = header.value.type.value;
-            } else {
-                const typeVal = (header as any).type;
-                typeCode = (typeVal instanceof p.Primitive) ? typeVal.value : typeVal;
-            }
-            return RecordValue.resolve(typeCode);
-        }
-        return undefined
-    }
-
     protected onBeforeSerialize(): void {
-        const valueHeaderLen = this.value.valueHeader.byteLength;
-        const valueBodyLen = this.value.value.byteLength;
-        this.value.valueLength.value = valueHeaderLen + valueBodyLen;
-
-        // Compute length = all fields except length itself
+        // Compute record length = all fields except length itself
         let contentLen = 0;
         for (const key in this.value) {
             if (key !== 'length') {

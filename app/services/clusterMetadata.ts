@@ -18,21 +18,21 @@ export class ClusterMetadata {
     private parse(): void {
         for (const batch of this.batches.value) {
             for (const record of batch.value.records.value) {
-                const recordValue = record.value.value;
+                const recordBody = record.value.recordValue.value.body;
 
-                if (recordValue instanceof p.TopicRecord) {
-                    const name = recordValue.value.name.value;
-                    const topicId = recordValue.value.topicId.value;
+                if (recordBody instanceof p.TopicRecord) {
+                    const name = recordBody.value.name.value;
+                    const topicId = recordBody.value.topicId.value;
                     if (topicId) {
                         this._topics.set(name, { topicId, name });
                     }
-                } else if (recordValue instanceof p.PartitionRecord) {
-                    const topicId = recordValue.value.topicId.value;
+                } else if (recordBody instanceof p.PartitionRecord) {
+                    const topicId = recordBody.value.topicId.value;
                     if (topicId) {
                         if (!this._partitions.has(topicId)) {
                             this._partitions.set(topicId, []);
                         }
-                        this._partitions.get(topicId)!.push(recordValue);
+                        this._partitions.get(topicId)!.push(recordBody);
                     }
                 }
             }

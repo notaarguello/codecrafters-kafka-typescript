@@ -17,6 +17,10 @@ export {
 } from "./recordValueHeader";
 
 export {
+    RecordValueField
+} from "./recordValueField";
+
+export {
     UnknownRecordValue
 } from "./unknown";
 
