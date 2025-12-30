@@ -54,6 +54,9 @@ export class RecordBatchArray extends p.Primitive<RecordBatch[], p.PrimitiveCons
         });
     }
     protected readFromBuffer(buf: Buffer): RecordBatch[] {
+        if (buf.byteLength === 0) {
+            return []
+        }
         let offset =  0;
         const result: RecordBatch[] = [];
         while (offset < buf.byteLength) {

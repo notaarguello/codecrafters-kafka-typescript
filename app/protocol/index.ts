@@ -42,3 +42,15 @@ export {
   TaggedFieldsSection,
   TaggedField
 } from "./primitives"
+
+export {
+  RecordBatch,
+  RecordBatchArray,
+  RecordBatchHeader,
+  Record,
+  RecordValue,
+  RecordValueHeader,
+  UnknownRecordValue,
+  TopicRecord,
+  PartitionRecord
+} from "./records"
