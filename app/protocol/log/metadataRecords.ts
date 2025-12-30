@@ -14,6 +14,9 @@ const topicRecordSchema = {
 };
 
 export class TopicRecord extends RecordValue<TopicRecordMap> {
+    static readonly TYPE_CODE = 2;
+    static { RecordValue.register(TopicRecord.TYPE_CODE, TopicRecord); }
+
     constructor(input: Buffer | p.StructInput<TopicRecordMap>) {
         super(input, topicRecordSchema);
     }
@@ -48,6 +51,9 @@ const partitionRecordSchema = {
 };
 
 export class PartitionRecord extends RecordValue<PartitionRecordMap> {
+    static readonly TYPE_CODE = 3;
+    static { RecordValue.register(PartitionRecord.TYPE_CODE, PartitionRecord); }
+
     constructor(input: Buffer | p.StructInput<PartitionRecordMap>) {
         super(input, partitionRecordSchema);
     }

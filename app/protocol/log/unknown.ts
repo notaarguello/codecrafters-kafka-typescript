@@ -6,3 +6,6 @@ export class UnknownRecordValue extends RecordValue<{}> {
         super(input, {});
     }
 }
+
+// Register as fallback for unknown type codes
+RecordValue.setUnknownType(UnknownRecordValue);
