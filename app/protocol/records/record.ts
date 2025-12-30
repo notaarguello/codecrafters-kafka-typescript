@@ -27,18 +27,7 @@ const recordSchema = {
     value: UnknownRecordValue, 
     headersCount: p.SignedVarint,
 };
-// Input type: accepts Primitive instances OR raw values (like StructInput)
-type RecordInput = {
-    length?: number | p.SignedVarint;
-    attributes: number | p.Int8B;
-    timestampDelta: number | p.SignedVarint;
-    offsetDelta: number | p.SignedVarint;
-    key: Buffer | null | p.VarBytes;
-    valueLength?: number | p.SignedVarint;
-    valueHeader: RecordValueHeader | { frameVersion: number; type: number; version: number };
-    value: RecordValue<any>;
-    headersCount: number | p.SignedVarint;
-};
+
 
 export class Record extends p.PrimitiveStruct<RecordMap> {
     
