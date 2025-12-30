@@ -30,9 +30,9 @@ interface PartitionRecordMap extends p.PrimitiveMap {
     removingReplicas: p.CompactArray<p.Int32B>;
     addingReplicas: p.CompactArray<p.Int32B>;
     leader: p.Int32B;
-    leaderRecoveryState: p.Int8B;
     leaderEpoch: p.Int32B;
     partitionEpoch: p.Int32B;
+    directories: p.CompactArray<p.UUID>;
     tagBuffer: p.TaggedFieldsSection;
 }
 
@@ -44,9 +44,9 @@ const partitionRecordSchema = {
     removingReplicas: p.ArrayOf(p.Int32B),
     addingReplicas: p.ArrayOf(p.Int32B),
     leader: p.Int32B,
-    leaderRecoveryState: p.Int8B,
     leaderEpoch: p.Int32B,
     partitionEpoch: p.Int32B,
+    directories: p.ArrayOf(p.UUID),
     tagBuffer: p.TaggedFieldsSection
 };
 
