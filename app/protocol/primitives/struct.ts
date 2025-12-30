@@ -23,17 +23,28 @@ export abstract class PrimitiveStruct<T extends PrimitiveMap> extends Primitive<
         return this.context!;
     }
 
+    // Hook: Allows subclasses to dynamically override the constructor for a specific field
+    protected resolveConstructor(key: keyof T, context: Partial<T> | StructInput<T>): PrimitiveConstructor<any> | undefined {
+        return undefined;
+    }
+    
+    // Hook 2: Allows subclasses to update fields (like lengths) right before serialization
+    protected onBeforeSerialize(): void {
+        // Default: do nothing
+    }
     protected cast(input: StructInput<T>, schema: StructSchema<T>): T {
         const populated: any = {};
         
         for (const key in schema) {
             // TS knows 'val' is Primitive | Raw Value
             const val = input[key];
-            const Constructor = schema[key];
 
             if (val instanceof Primitive) {
                 populated[key] = val;
             } else {
+                const DefaultCtor = schema[key];
+                const DynamicCtor = this.resolveConstructor(key, input);
+                const Constructor = DynamicCtor ?? DefaultCtor;
                 populated[key] = new Constructor(val);
             }
         }
@@ -51,7 +62,9 @@ export abstract class PrimitiveStruct<T extends PrimitiveMap> extends Primitive<
     protected readFromBuffer(buf: Buffer): T {
         const result: any = {};
         let offset = 0;
-        for (const [key, Constructor] of Object.entries(this.schema)) {
+        for (const [key, DefaultCtor] of Object.entries(this.schema)) {
+            const DynamicCtor = this.resolveConstructor(key, result);
+            const Constructor = DynamicCtor ?? DefaultCtor;
             const item = new Constructor(buf.subarray(offset));
             result[key] = item;
             offset += item.byteLength;
@@ -61,6 +74,7 @@ export abstract class PrimitiveStruct<T extends PrimitiveMap> extends Primitive<
     }
 
     public toBuffer(): Buffer {
+        this.onBeforeSerialize();
         const buffers: Buffer[] = [];
         
         // Iterate schema to ensure strict ordering

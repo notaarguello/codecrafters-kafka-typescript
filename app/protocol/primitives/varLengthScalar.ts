@@ -176,9 +176,7 @@ export class SignedVarint extends ScalarPrimitive<number> {
     protected _byteLength!: number;
 
     public get byteLength(): number {
-        if (this._byteLength === undefined) {
-            return Varint.encode(this.zigzagEncode(this.value)).length;
-        }
+        this._byteLength = Varint.encode(this.zigzagEncode(this.value)).length;
         return this._byteLength;
     }
 
