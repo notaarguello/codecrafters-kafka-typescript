@@ -56,9 +56,24 @@ export class ClusterMetadata {
     }
 }
 
+// Hex dump helper
+function hexDump(buffer: Buffer, label: string = "Buffer"): void {
+    console.log(`\n=== ${label} (${buffer.length} bytes) ===`);
+    for (let i = 0; i < buffer.length; i += 16) {
+        const slice = buffer.subarray(i, Math.min(i + 16, buffer.length));
+        const hex = Array.from(slice).map(b => b.toString(16).padStart(2, '0')).join(' ');
+        const ascii = Array.from(slice).map(b => (b >= 32 && b < 127) ? String.fromCharCode(b) : '.').join('');
+        console.log(`${i.toString(16).padStart(4, '0')} | ${hex.padEnd(48)} | ${ascii}`);
+    }
+    console.log('');
+}
+
 // Singleton instance
 const buffer = fs.existsSync(CLUSTER_METADATA_FILE)
     ? fs.readFileSync(CLUSTER_METADATA_FILE)
     : Buffer.alloc(0);
+
+// Debug: dump the raw buffer
+hexDump(buffer, `CLUSTER_METADATA_FILE: ${CLUSTER_METADATA_FILE}`);
 
 export const CLUSTER_METADATA = new ClusterMetadata(buffer);
