@@ -53,7 +53,7 @@ export function describeTopicPartitionsApi(request: pt.RequestV2<pt.DescribeTopi
             topicAuthorizedOperations: 0,
             tagBuffer: []
         });
-    });
+    }).sort();;
 
     return new pt.DescribeTopicPartitionsResponseV0({
         throttleTimeMs: 0,

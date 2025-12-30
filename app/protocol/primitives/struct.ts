@@ -68,7 +68,7 @@ export abstract class PrimitiveStruct<T extends PrimitiveMap> extends Primitive<
             const item = new Constructor(buf.subarray(offset));
             result[key] = item;
             offset += item.byteLength;
-            console.log(`Decoded key ${key}, value: ${item.value}`)
+            // console.log(`Decoded key ${key}, value: ${item.value}`)
         }
 
         return result as T;
