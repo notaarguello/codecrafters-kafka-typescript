@@ -19,6 +19,9 @@ export class RequestFactory {
         let BodyCtor: pt.RequestBodyConstructor<any>;
 
         switch (supportedApis.isSupportedKey(apiKey, apiVersion) ?apiKey :undefined) {
+            case 1:
+                BodyCtor = pt.UnknownRequest; 
+                break;           
             case 18: 
                 BodyCtor = pt.ApiVersionsRequestV4; 
                 break;

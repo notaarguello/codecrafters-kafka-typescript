@@ -1,6 +1,14 @@
 import * as pt from "../protocol"
 
 
+export const fetchKey = new pt.ApiKey({
+    apiKey: 1,
+    minVersion: 0,
+    maxVersion: 18,
+    tagBuffer: []
+  }
+)
+
 export const apiVersionsKey = new pt.ApiKey({
     apiKey: 18,
     minVersion: 0,
@@ -9,7 +17,7 @@ export const apiVersionsKey = new pt.ApiKey({
   }
 )
 
-export const DescribeTopicPartitionsKey = new pt.ApiKey({
+export const describeTopicPartitionsKey = new pt.ApiKey({
     apiKey: 75,
     minVersion: 0,
     maxVersion: 0,
@@ -18,5 +26,5 @@ export const DescribeTopicPartitionsKey = new pt.ApiKey({
 )
 
 export const supportedApis = new pt.ApiKeys(
-    [apiVersionsKey, DescribeTopicPartitionsKey]
+    [apiVersionsKey, describeTopicPartitionsKey, fetchKey]
 )
