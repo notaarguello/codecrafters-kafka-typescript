@@ -53,7 +53,7 @@ export function describeTopicPartitionsApi(request: pt.RequestV2<pt.DescribeTopi
             topicAuthorizedOperations: 0,
             tagBuffer: []
         });
-    }).sort();;
+    }).sort((t1, t2) => t1.value.topicName.value.localeCompare(t2.value.topicName.value));
 
     return new pt.DescribeTopicPartitionsResponseV0({
         throttleTimeMs: 0,
