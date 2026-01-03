@@ -16,5 +16,6 @@ export const FetchResponseV16 = p.StructOf({
   errorCode: p.UInt16B,
   sessionId: p.UInt32B,
   topics: p.ArrayOf(p.RawRemainder),
+  tagBuffer: p.TaggedFieldsSection,
 });
 export type FetchResponseV16 = InstanceType<typeof FetchResponseV16>;
