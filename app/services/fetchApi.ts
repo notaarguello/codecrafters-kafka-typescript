@@ -6,6 +6,6 @@ export function fetchApi(request: pt.RequestV2<pt.ApiVersionsRequestV4>):  pt.Fe
         throttleTimeMs: 0,
         errorCode: 0,
         sessionId: 0,
-        responses: Buffer.alloc(1)
+        topics: [new pt.RawRemainder(Buffer.alloc(1))]
     })
 }
