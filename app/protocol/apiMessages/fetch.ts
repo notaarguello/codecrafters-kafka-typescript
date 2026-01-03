@@ -14,6 +14,8 @@ export type FetchRequest = InstanceType<typeof FetchRequest>;
 
 export const FetchResponseV16 = p.StructOf({
     throttleTimeMs: p.UInt32B,
-    data: p.RawRemainder
+    errorCode: p.UInt16B,
+    sessionId: p.UInt32B,
+    responses: p.RawRemainder
 })
 export type FetchResponseV16 = InstanceType<typeof FetchResponseV16>;
