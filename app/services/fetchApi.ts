@@ -8,6 +8,6 @@ export function fetchApi(
     errorCode: 0,
     sessionId: 0,
     topics: [],
-    tagBuffer: []
+    tagBuffer: [],
   });
 }

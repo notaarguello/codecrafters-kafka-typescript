@@ -6,9 +6,9 @@ export {
 } from "./apiVersions";
 
 export {
-  TopicRequest,
-  TopicResponse,
-  Partition,
+  DTReqTopic,
+  DTResTopic,
+  DTResPartition,
   DescribeTopicPartitionsRequestV0,
   DescribeTopicPartitionsResponseV0,
 } from "./describeTopicPartitions";

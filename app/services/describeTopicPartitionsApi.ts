@@ -11,13 +11,13 @@ export function describeTopicPartitionsApi(
   const requestTopics = request.value.body.value.topics.value;
 
   const topics = requestTopics
-    .map((topic: pt.TopicRequest) => {
+    .map((topic: pt.DTReqTopic) => {
       const topicName = topic.value.topicName.value;
       const topicInfo = CLUSTER_METADATA.getTopic(topicName);
 
       if (!topicInfo) {
         // Topic not found
-        return new pt.TopicResponse({
+        return new pt.DTResTopic({
           errorCode: UNKNOWN_TOPIC_OR_PARTITION,
           topicName: topicName,
           topicId: "00000000-0000-0000-0000-000000000000",
@@ -35,7 +35,7 @@ export function describeTopicPartitionsApi(
       const partitions = partitionRecords.map((pr) => {
         const replicas = pr.value.replicas.value.map((r) => r.value);
         const isr = pr.value.isr.value.map((r) => r.value);
-        return new pt.Partition({
+        return new pt.DTResPartition({
           errorCode: NONE,
           partitionIndex: pr.value.partitionId.value,
           leaderId: pr.value.leader.value,
@@ -49,7 +49,7 @@ export function describeTopicPartitionsApi(
         });
       });
 
-      return new pt.TopicResponse({
+      return new pt.DTResTopic({
         errorCode: NONE,
         topicName: topicName,
         topicId: topicInfo.topicId,

@@ -1,14 +1,14 @@
 import * as p from "../primitives";
 
 // Request
-export const TopicRequest = p.StructOf({
+export const DTReqTopic = p.StructOf({
   topicName: p.CompactString,
   tagBuffer: p.TaggedFieldsSection,
 });
-export type TopicRequest = InstanceType<typeof TopicRequest>;
+export type DTReqTopic = InstanceType<typeof DTReqTopic>;
 
 export const DescribeTopicPartitionsRequestV0 = p.StructOf({
-  topics: p.ArrayOf(TopicRequest),
+  topics: p.ArrayOf(DTReqTopic),
   tagBuffer: p.TaggedFieldsSection,
 });
 export type DescribeTopicPartitionsRequestV0 = InstanceType<
@@ -16,7 +16,7 @@ export type DescribeTopicPartitionsRequestV0 = InstanceType<
 >;
 
 // Response
-export const Partition = p.StructOf({
+export const DTResPartition = p.StructOf({
   errorCode: p.UInt16B,
   partitionIndex: p.UInt32B,
   leaderId: p.UInt32B,
@@ -28,22 +28,22 @@ export const Partition = p.StructOf({
   offlineReplicas: p.ArrayOf(p.UInt32B),
   tagBuffer: p.TaggedFieldsSection,
 });
-export type Partition = InstanceType<typeof Partition>;
+export type DTResPartition = InstanceType<typeof DTResPartition>;
 
-export const TopicResponse = p.StructOf({
+export const DTResTopic = p.StructOf({
   errorCode: p.UInt16B,
   topicName: p.CompactString,
   topicId: p.UUID,
   isInternal: p.Bool,
-  partitions: p.ArrayOf(Partition),
+  partitions: p.ArrayOf(DTResPartition),
   topicAuthorizedOperations: p.UInt32B,
   tagBuffer: p.TaggedFieldsSection,
 });
-export type TopicResponse = InstanceType<typeof TopicResponse>;
+export type DTResTopic = InstanceType<typeof DTResTopic>;
 
 export const DescribeTopicPartitionsResponseV0 = p.StructOf({
   throttleTimeMs: p.UInt32B,
-  topics: p.ArrayOf(TopicResponse),
+  topics: p.ArrayOf(DTResTopic),
   nextCursor: p.Int8B,
   tagBuffer: p.TaggedFieldsSection,
 });
