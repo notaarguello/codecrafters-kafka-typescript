@@ -9,6 +9,8 @@ export {
     DescribeTopicPartitionsRequestV0,
     DescribeTopicPartitionsResponseV0,
     UnknownRequest,
+    FetchRequest,
+    FetchResponseV16,
     type RequestBody,
     type ResponseBody
 } from "./apiMessages"

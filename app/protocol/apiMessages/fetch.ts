@@ -9,3 +9,11 @@ export const FetchRequest = p.StructOf({
     tagBuffer: p.TaggedFieldsSection
 });
 export type FetchRequest = InstanceType<typeof FetchRequest>;
+
+// Response
+
+export const FetchResponseV16 = p.StructOf({
+    throttleTimeMs: p.UInt32B,
+    data: p.RawRemainder
+})
+export type FetchResponseV16 = InstanceType<typeof FetchResponseV16>;

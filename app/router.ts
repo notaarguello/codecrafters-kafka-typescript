@@ -2,6 +2,7 @@ import * as pt from "./protocol"
 import { RequestFactory } from "./services/requestFactory"
 import { describeTopicPartitionsApi } from "./services/describeTopicPartitionsApi"
 import { apiVersionsApi } from "./services/apiVersionsApi"
+import { fetchApi } from "./services/fetchApi"
 
 
 export function router(request: Buffer): pt.ResponseV1<pt.ResponseBody<any>> {
@@ -14,6 +15,14 @@ export function router(request: Buffer): pt.ResponseV1<pt.ResponseBody<any>> {
     let BodyCtor: pt.ResponseBodyConstructor<any>;
     let body: pt.ResponseBody<any>;
     switch (apiKey) {
+        case 1:
+            BodyCtor = pt.FetchResponseV16
+            body =  fetchApi(parsedRequest)
+            header = new pt.ResponseHeaderV1({
+                correlationId: requestCorrelationId,
+                tagBuffer: []
+            })
+            break;
         case 75:
             BodyCtor = pt.DescribeTopicPartitionsResponseV0
             body = describeTopicPartitionsApi(parsedRequest)
