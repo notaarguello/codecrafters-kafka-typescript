@@ -15,5 +15,5 @@ export {
 
 export { type RequestBody, type ResponseBody } from "./bases";
 
-export { FetchRequest, FetchResponseV16 } from "./fetch";
+export { FetchRequestV16, FetchResponseV16 } from "./fetch";
 export { UnknownRequest } from "./unknown";

@@ -9,7 +9,7 @@ export {
   DescribeTopicPartitionsRequestV0,
   DescribeTopicPartitionsResponseV0,
   UnknownRequest,
-  FetchRequest,
+  FetchRequestV16,
   FetchResponseV16,
   type RequestBody,
   type ResponseBody,

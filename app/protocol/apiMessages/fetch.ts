@@ -3,11 +3,11 @@ import * as p from "../primitives";
 // import { UnknownRequest } from "./unknown"
 
 // Request
-export const FetchRequest = p.StructOf({
+export const FetchRequestV16 = p.StructOf({
   topicName: p.CompactString,
   tagBuffer: p.TaggedFieldsSection,
 });
-export type FetchRequest = InstanceType<typeof FetchRequest>;
+export type FetchRequestV16 = InstanceType<typeof FetchRequestV16>;
 
 // Response
 

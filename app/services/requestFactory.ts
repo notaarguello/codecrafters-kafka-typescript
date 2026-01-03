@@ -19,7 +19,7 @@ export class RequestFactory {
       supportedApis.isSupportedKey(apiKey, apiVersion) ? apiKey : undefined
     ) {
       case 1:
-        BodyCtor = pt.FetchRequest;
+        BodyCtor = pt.FetchRequestV16;
         break;
       case 18:
         BodyCtor = pt.ApiVersionsRequestV4;
