@@ -74,7 +74,7 @@ const FResPartitionAbortedTx = p.StructOf({
 
 export const FResPartition = p.StructOf({
   partitionIndex: p.Int32B,
-  errorCode: p.Int32B,
+  errorCode: p.Int16B,
   highWaterMark: p.Int64B,
   lastStableOffset: p.Int64B,
   logStartOffset: p.Int64B,
