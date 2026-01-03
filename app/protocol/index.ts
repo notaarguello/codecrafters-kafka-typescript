@@ -9,6 +9,8 @@ export {
   DescribeTopicPartitionsRequestV0,
   DescribeTopicPartitionsResponseV0,
   UnknownRequest,
+  FResPartition,
+  FResTopic,
   FetchRequestV16,
   FetchResponseV16,
   type RequestBody,
@@ -30,6 +32,7 @@ export {
 
 export {
   type ArrayInput,
+  ArrayOf,
   Int8B,
   UInt16B,
   UInt32B,
