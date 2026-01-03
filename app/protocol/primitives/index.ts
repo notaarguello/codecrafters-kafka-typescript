@@ -14,7 +14,7 @@ export {
   UInt16B,
   UInt32B,
   Bool,
-  UUID
+  UUID,
 } from "./fixedLengthScalar";
 
 export {
@@ -24,7 +24,7 @@ export {
   UnsignedVarInt,
   SignedVarint,
   VarBytes,
-  RawRemainder
+  RawRemainder,
 } from "./varLengthScalar";
 
 export {
@@ -32,7 +32,7 @@ export {
   CompactArray,
   Int32Array,
   Int32ArrayOf,
-  type ArrayInput
+  type ArrayInput,
 } from "./array";
 
 export {
@@ -44,12 +44,6 @@ export {
   type StructInput,
 } from "./struct";
 
-export {
-  TaggedField,
-  TaggedFieldsSection
-} from "./taggedFieldsSection"
+export { TaggedField, TaggedFieldsSection } from "./taggedFieldsSection";
 
-export {
-  type MessageInput,
-  Message
-} from "./message"
+export { type MessageInput, Message } from "./message";

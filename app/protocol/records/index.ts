@@ -1,30 +1,17 @@
 export {
-    RecordBatchHeader,
-    RecordBatch,
-    RecordBatchArray
+  RecordBatchHeader,
+  RecordBatch,
+  RecordBatchArray,
 } from "./recordBatch";
 
-export {
-    Record
-} from "./record";
+export { Record } from "./record";
 
-export {
-    RecordValue
-} from "./bases";
+export { RecordValue } from "./bases";
 
-export {
-    RecordValueHeader
-} from "./recordValueHeader";
+export { RecordValueHeader } from "./recordValueHeader";
 
-export {
-    RecordValueField
-} from "./recordValueField";
+export { RecordValueField } from "./recordValueField";
 
-export {
-    UnknownRecordValue
-} from "./unknown";
+export { UnknownRecordValue } from "./unknown";
 
-export {
-    TopicRecord,
-    PartitionRecord
-} from "./metadataRecords";
+export { TopicRecord, PartitionRecord } from "./metadataRecords";
