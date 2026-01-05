@@ -7,11 +7,13 @@ const CLUSTER_METADATA_FILE =
 export class ClusterMetadata {
   private readonly batches: p.RecordBatchArray;
   private readonly _topics: Map<string, { topicId: string; name: string }>;
+  private readonly _topicsById: Map<string, { topicId: string; name: string }>;
   private readonly _partitions: Map<string, p.PartitionRecord[]>;
 
   constructor(buffer: Buffer) {
     this.batches = new p.RecordBatchArray(buffer);
     this._topics = new Map();
+    this._topicsById = new Map();
     this._partitions = new Map();
     this.parse();
   }
@@ -26,6 +28,7 @@ export class ClusterMetadata {
           const topicId = recordBody.value.topicId.value;
           if (topicId) {
             this._topics.set(name, { topicId, name });
+            this._topicsById.set(topicId, { topicId, name });
           }
         } else if (recordBody instanceof p.PartitionRecord) {
           const topicId = recordBody.value.topicId.value;
@@ -44,6 +47,10 @@ export class ClusterMetadata {
     return this._topics.get(name);
   }
 
+  public getTopicById(topicId: string): { topicId: string; name: string } | undefined {
+    return this._topicsById.get(topicId);
+  }
+  
   public getPartitions(topicId: string): p.PartitionRecord[] {
     return this._partitions.get(topicId) || [];
   }
