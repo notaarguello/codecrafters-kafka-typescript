@@ -1,8 +1,6 @@
-import * as fs from "fs";
 import * as p from "../protocol";
-
-const CLUSTER_METADATA_FILE =
-  "/tmp/kraft-combined-logs/__cluster_metadata-0/00000000000000000000.log";
+import { loadToBuffer } from "./utils";
+import { CLUSTER_METADATA_FILE } from "./constants";
 
 export class ClusterMetadata {
   private readonly batches: p.RecordBatchArray;
@@ -47,10 +45,12 @@ export class ClusterMetadata {
     return this._topics.get(name);
   }
 
-  public getTopicById(topicId: string): { topicId: string; name: string } | undefined {
+  public getTopicById(
+    topicId: string,
+  ): { topicId: string; name: string } | undefined {
     return this._topicsById.get(topicId);
   }
-  
+
   public getPartitions(topicId: string): p.PartitionRecord[] {
     return this._partitions.get(topicId) || [];
   }
@@ -83,9 +83,7 @@ function hexDump(buffer: Buffer, label: string = "Buffer"): void {
 }
 
 // Singleton instance
-const buffer = fs.existsSync(CLUSTER_METADATA_FILE)
-  ? fs.readFileSync(CLUSTER_METADATA_FILE)
-  : Buffer.alloc(0);
+const buffer = loadToBuffer(CLUSTER_METADATA_FILE);
 
 // Debug: dump the raw buffer
 hexDump(buffer, `CLUSTER_METADATA_FILE: ${CLUSTER_METADATA_FILE}`);

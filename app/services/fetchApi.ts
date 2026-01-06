@@ -1,24 +1,54 @@
 import * as pt from "../protocol";
+import { loadToBuffer } from "./utils";
 import { CLUSTER_METADATA } from "./clusterMetadata";
+import { LOG_DIR } from "./constants";
+
+const readTopic = (topicName: string, partitionIndex: number) => {
+  return loadToBuffer(
+    `${LOG_DIR}/${topicName}-${partitionIndex}/00000000000000000000.log`,
+  );
+};
 
 export function fetchApi(
   request: pt.RequestV2<pt.FetchRequestV16>,
 ): pt.FetchResponseV16 {
   const reqTopics = request.value.body.value.topics.value;
-  let resTopics: pt.FResTopic[] = [];
+  const resTopics: pt.FResTopic[] = [];
   for (const reqTopic of reqTopics) {
     const reqTopicId = reqTopic.value.topicId.value;
-    const errorCode = (reqTopicId && CLUSTER_METADATA.getTopicById(reqTopicId))
-      ? 0
-      : 100; 
+    const topic = reqTopicId
+      ? CLUSTER_METADATA.getTopicById(reqTopicId)
+      : undefined;
+    const reqPartitions = reqTopic.value.partitions.value;
+    const resPartitions: pt.FResPartition[] = [];
+    for (const reqPartition of reqPartitions) {
+      const partitionIndex = reqPartition.value.partition.value;
+      const logBuffer =
+        topic && partitionIndex
+          ? readTopic(topic.name, partitionIndex)
+          : undefined;
 
-    resTopics.push(
-      new pt.FResTopic({
-        topicId: reqTopic.value.topicId,
-        partitions: [
+      if (logBuffer && logBuffer.length != 0) {
+        const logBuffer = readTopic(topic!.name, partitionIndex);
+        const recordBatches = new pt.RecordBatchArray(logBuffer);
+        resPartitions.push(
           new pt.FResPartition({
-            partitionIndex: 0,
-            errorCode: errorCode,
+            partitionIndex: partitionIndex,
+            errorCode: 0,
+            highWaterMark: BigInt(0),
+            lastStableOffset: BigInt(0),
+            logStartOffset: BigInt(0),
+            abortedTransactions: [],
+            preFerredReadReplica: 0,
+            records: recordBatches,
+            tagBuffer: [],
+          }),
+        );
+      } else {
+        resPartitions.push(
+          new pt.FResPartition({
+            partitionIndex: partitionIndex,
+            errorCode: 100,
             highWaterMark: BigInt(0),
             lastStableOffset: BigInt(0),
             logStartOffset: BigInt(0),
@@ -27,7 +57,13 @@ export function fetchApi(
             records: [],
             tagBuffer: [],
           }),
-        ],
+        );
+      }
+    }
+    resTopics.push(
+      new pt.FResTopic({
+        topicId: reqTopic.value.topicId,
+        partitions: resPartitions,
         tagBuffer: [],
       }),
     );
