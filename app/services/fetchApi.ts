@@ -1,12 +1,14 @@
 import * as pt from "../protocol";
-import { loadToBuffer } from "./utils";
+import { loadToBuffer, hexDump } from "./utils";
 import { CLUSTER_METADATA } from "./clusterMetadata";
 import { LOG_DIR } from "./constants";
 
+
 const readTopic = (topicName: string, partitionIndex: number) => {
-  return loadToBuffer(
-    `${LOG_DIR}/${topicName}-${partitionIndex}/00000000000000000000.log`,
-  );
+  const fileName = `${LOG_DIR}/${topicName}-${partitionIndex}/00000000000000000000.log`;
+  const buff = loadToBuffer(fileName);
+  hexDump(buff, `CLUSTER_METADATA_FILE: ${fileName}`);
+  return buff
 };
 
 export function fetchApi(
@@ -39,7 +41,7 @@ export function fetchApi(
             lastStableOffset: BigInt(0),
             logStartOffset: BigInt(0),
             abortedTransactions: [],
-            preFerredReadReplica: 0,
+            preferredReadReplica: 0,
             records: recordBatches,
             tagBuffer: [],
           }),
@@ -53,7 +55,7 @@ export function fetchApi(
             lastStableOffset: BigInt(0),
             logStartOffset: BigInt(0),
             abortedTransactions: [],
-            preFerredReadReplica: 0,
+            preferredReadReplica: 0,
             records: [],
             tagBuffer: [],
           }),

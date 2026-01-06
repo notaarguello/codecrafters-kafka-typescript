@@ -79,7 +79,7 @@ export const FResPartition = p.StructOf({
   lastStableOffset: p.Int64B,
   logStartOffset: p.Int64B,
   abortedTransactions: p.ArrayOf(FResPartitionAbortedTx),
-  preFerredReadReplica: p.Int32B,
+  preferredReadReplica: p.Int32B,
   records: RecordBatchArray,
   tagBuffer: p.TaggedFieldsSection,
 });
