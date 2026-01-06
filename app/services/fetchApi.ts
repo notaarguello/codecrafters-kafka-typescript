@@ -40,7 +40,10 @@ export function fetchApi(
             logStartOffset: BigInt(0),
             abortedTransactions: [],
             preferredReadReplica: 0,
-            records: logBuffer,  // Pass raw bytes directly
+            records: Buffer.concat([
+              pt.Varint.encode(logBuffer.length + 1),
+              logBuffer
+            ]),
             tagBuffer: [],
           }),
         );
