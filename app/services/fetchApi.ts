@@ -7,7 +7,7 @@ import { LOG_DIR } from "./constants";
 const readTopic = (topicName: string, partitionIndex: number) => {
   const fileName = `${LOG_DIR}/${topicName}-${partitionIndex}/00000000000000000000.log`;
   const buff = loadToBuffer(fileName);
-  hexDump(buff, `CLUSTER_METADATA_FILE: ${fileName}`);
+  hexDump(buff, `TOPIC_FILE: ${fileName}`);
   return buff
 };
 
