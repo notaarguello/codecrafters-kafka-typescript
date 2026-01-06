@@ -26,7 +26,7 @@ export function fetchApi(
     for (const reqPartition of reqPartitions) {
       const partitionIndex = reqPartition.value.partition.value;
       const logBuffer =
-        topic && partitionIndex
+        (topic && partitionIndex !== undefined)
           ? readTopic(topic.name, partitionIndex)
           : undefined;
 
