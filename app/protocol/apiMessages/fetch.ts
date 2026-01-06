@@ -1,5 +1,4 @@
 import * as p from "../primitives";
-import { RecordBatchArray } from "../records";
 // import * as b from "./bases"
 // import { UnknownRequest } from "./unknown"
 
@@ -80,7 +79,7 @@ export const FResPartition = p.StructOf({
   logStartOffset: p.Int64B,
   abortedTransactions: p.ArrayOf(FResPartitionAbortedTx),
   preferredReadReplica: p.Int32B,
-  records: RecordBatchArray,
+  records: p.CompactBytes,
   tagBuffer: p.TaggedFieldsSection,
 });
 

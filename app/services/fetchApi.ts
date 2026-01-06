@@ -31,8 +31,6 @@ export function fetchApi(
           : undefined;
 
       if (logBuffer && logBuffer.length != 0) {
-        const logBuffer = readTopic(topic!.name, partitionIndex);
-        const recordBatches = new pt.RecordBatchArray(logBuffer);
         resPartitions.push(
           new pt.FResPartition({
             partitionIndex: partitionIndex,
@@ -42,7 +40,7 @@ export function fetchApi(
             logStartOffset: BigInt(0),
             abortedTransactions: [],
             preferredReadReplica: 0,
-            records: recordBatches,
+            records: logBuffer,  // Pass raw bytes directly
             tagBuffer: [],
           }),
         );
@@ -56,7 +54,7 @@ export function fetchApi(
             logStartOffset: BigInt(0),
             abortedTransactions: [],
             preferredReadReplica: 0,
-            records: [],
+            records: Buffer.alloc(0),  // Empty buffer for error case
             tagBuffer: [],
           }),
         );
