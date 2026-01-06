@@ -30,7 +30,7 @@ export function fetchApi(
           ? readTopic(topic.name, partitionIndex)
           : undefined;
 
-      if (logBuffer && logBuffer.length != 0) {
+      if (logBuffer) {
         resPartitions.push(
           new pt.FResPartition({
             partitionIndex: partitionIndex,
