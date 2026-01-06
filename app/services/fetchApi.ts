@@ -57,7 +57,10 @@ export function fetchApi(
             logStartOffset: BigInt(0),
             abortedTransactions: [],
             preferredReadReplica: 0,
-            records: Buffer.alloc(0),  // Empty buffer for error case
+            records: Buffer.concat([
+              pt.Varint.encode(0 + 1),
+              Buffer.alloc(0)
+            ]),
             tagBuffer: [],
           }),
         );
