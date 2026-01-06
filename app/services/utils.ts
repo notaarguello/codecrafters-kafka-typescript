@@ -4,7 +4,6 @@ export const loadToBuffer = (filePath: string) => {
   return fs.existsSync(filePath) ? fs.readFileSync(filePath) : Buffer.alloc(0);
 };
 
-
 // Hex dump helper
 export function hexDump(buffer: Buffer, label: string = "Buffer"): void {
   console.log(`\n=== ${label} (${buffer.length} bytes) ===`);

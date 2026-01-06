@@ -45,7 +45,7 @@ export {
   RawRemainder,
   TaggedFieldsSection,
   TaggedField,
-  Varint
+  Varint,
 } from "./primitives";
 
 export {

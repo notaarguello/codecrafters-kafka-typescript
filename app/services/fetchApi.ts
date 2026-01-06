@@ -3,12 +3,11 @@ import { loadToBuffer, hexDump } from "./utils";
 import { CLUSTER_METADATA } from "./clusterMetadata";
 import { LOG_DIR } from "./constants";
 
-
 const readTopic = (topicName: string, partitionIndex: number) => {
   const fileName = `${LOG_DIR}/${topicName}-${partitionIndex}/00000000000000000000.log`;
   const buff = loadToBuffer(fileName);
   hexDump(buff, `TOPIC_FILE: ${fileName}`);
-  return buff
+  return buff;
 };
 
 export function fetchApi(
@@ -26,7 +25,7 @@ export function fetchApi(
     for (const reqPartition of reqPartitions) {
       const partitionIndex = reqPartition.value.partition.value;
       const logBuffer =
-        (topic && partitionIndex !== undefined)
+        topic && partitionIndex !== undefined
           ? readTopic(topic.name, partitionIndex)
           : undefined;
 
@@ -42,7 +41,7 @@ export function fetchApi(
             preferredReadReplica: 0,
             records: Buffer.concat([
               pt.Varint.encode(logBuffer.length + 1),
-              logBuffer
+              logBuffer,
             ]),
             tagBuffer: [],
           }),
@@ -57,10 +56,7 @@ export function fetchApi(
             logStartOffset: BigInt(0),
             abortedTransactions: [],
             preferredReadReplica: 0,
-            records: Buffer.concat([
-              pt.Varint.encode(0 + 1),
-              Buffer.alloc(0)
-            ]),
+            records: Buffer.concat([pt.Varint.encode(0 + 1), Buffer.alloc(0)]),
             tagBuffer: [],
           }),
         );
