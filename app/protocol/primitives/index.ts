@@ -25,7 +25,8 @@ export {
   SignedVarint,
   VarBytes,
   RawRemainder,
-  CompactNullableBytes
+  CompactNullableBytes,
+  CompactNullableString,
 } from "./varLengthScalar";
 
 export {

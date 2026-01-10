@@ -248,39 +248,75 @@ export class VarBytes extends ScalarPrimitive<Buffer | null> {
   }
 }
 
-export class CompactNullableBytes extends ScalarPrimitive<Buffer | null> {
+export abstract class CompactNullablePrimitive<
+  T,
+> extends ScalarPrimitive<T | null> {
   protected _byteLength!: number;
+
+  // --- Abstract Hooks (Child classes must implement these) ---
+  protected abstract getContentLength(value: T): number;
+  protected abstract toValueBuffer(value: T): Buffer;
+  protected abstract fromValueBuffer(buf: Buffer): T;
+
+  // --- Shared Logic (N+1 Protocol) ---
 
   public get byteLength(): number {
     if (this._byteLength === undefined) {
-      if (this.value === null) {
-        return 1;
-      }
+      if (this.value === null) return 1; // Varint(0) takes 1 byte
+
+      const contentLen = this.getContentLength(this.value);
+      const headerLen = Varint.encode(contentLen + 1).length;
+      return headerLen + contentLen;
     }
-    const contentLen = this.value!.length;
-    const headerLen = Varint.encode(contentLen + 1).length;
-    return contentLen + headerLen;
+    return this._byteLength;
   }
+
   protected inputSlicer(buf: Buffer): Buffer {
     const header = Varint.decode(buf, 0);
     const dataLen = header.value === 0 ? 0 : header.value - 1;
+
     this._byteLength = header.bytes + dataLen;
     return buf.subarray(0, this._byteLength);
   }
-  protected deserializer(buf: Buffer): Buffer | null {
-    const header = Varint.decode(buf, 0);
-    if (header.value === 0) {
-      return null;
-    }
-    const start = header.bytes;
-    const end = header.value - 1;
-    return buf.subarray(start, end);
-  }
+
   public toBuffer(): Buffer {
-    if (this.value === null) {
-      return Varint.encode(0);
-    }
-    const header = Varint.encode(this.value.length + 1);
-    return Buffer.concat([header, this.value]);
+    if (this.value === null) return Varint.encode(0);
+
+    const contentLen = this.getContentLength(this.value);
+    const header = Varint.encode(contentLen + 1);
+    return Buffer.concat([header, this.toValueBuffer(this.value)]);
+  }
+
+  protected deserializer(buf: Buffer): T | null {
+    const header = Varint.decode(buf, 0);
+    if (header.value === 0) return null;
+
+    const start = header.bytes;
+    const end = start + (header.value - 1);
+    return this.fromValueBuffer(buf.subarray(start, end));
+  }
+}
+
+export class CompactNullableBytes extends CompactNullablePrimitive<Buffer> {
+  protected getContentLength(value: Buffer): number {
+    return value.length;
+  }
+  protected toValueBuffer(value: Buffer): Buffer {
+    return value;
+  }
+  protected fromValueBuffer(buf: Buffer): Buffer {
+    return buf;
+  }
+}
+
+export class CompactNullableString extends CompactNullablePrimitive<string> {
+  protected getContentLength(value: string): number {
+    return Buffer.byteLength(value, "utf8");
+  }
+  protected toValueBuffer(value: string): Buffer {
+    return Buffer.from(value, "utf8");
+  }
+  protected fromValueBuffer(buf: Buffer): string {
+    return buf.toString("utf8");
   }
 }

@@ -39,6 +39,7 @@ export {
   UnsignedVarInt,
   CompactBytes,
   CompactNullableBytes,
+  CompactNullableString,
   Bool,
   UUID,
   CompactString,
