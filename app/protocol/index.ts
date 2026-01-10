@@ -13,6 +13,8 @@ export {
   FResTopic,
   FetchRequestV16,
   FetchResponseV16,
+  ProduceRequestV11,
+  ProduceResponseV11,
   type RequestBody,
   type ResponseBody,
 } from "./apiMessages";

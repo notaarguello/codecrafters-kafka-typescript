@@ -22,3 +22,5 @@ export {
   FetchResponseV16,
 } from "./fetch";
 export { UnknownRequest } from "./unknown";
+
+export { ProduceRequestV11, ProduceResponseV11 } from "./produce";
