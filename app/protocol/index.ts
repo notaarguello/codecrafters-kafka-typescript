@@ -38,6 +38,7 @@ export {
   UInt32B,
   UnsignedVarInt,
   CompactBytes,
+  CompactNullableBytes,
   Bool,
   UUID,
   CompactString,

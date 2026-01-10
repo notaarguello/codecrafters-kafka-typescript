@@ -247,3 +247,40 @@ export class VarBytes extends ScalarPrimitive<Buffer | null> {
     return Buffer.concat([lenBuf, this.value]);
   }
 }
+
+export class CompactNullableBytes extends ScalarPrimitive<Buffer | null> {
+  protected _byteLength!: number;
+
+  public get byteLength(): number {
+    if (this._byteLength === undefined) {
+      if (this.value === null) {
+        return 1;
+      }
+    }
+    const contentLen = this.value!.length;
+    const headerLen = Varint.encode(contentLen + 1).length;
+    return contentLen + headerLen;
+  }
+  protected inputSlicer(buf: Buffer): Buffer {
+    const header = Varint.decode(buf, 0);
+    const dataLen = header.value === 0 ? 0 : header.value - 1;
+    this._byteLength = header.bytes + dataLen;
+    return buf.subarray(0, this._byteLength);
+  }
+  protected deserializer(buf: Buffer): Buffer | null {
+    const header = Varint.decode(buf, 0);
+    if (header.value === 0) {
+      return null;
+    }
+    const start = header.bytes;
+    const end = header.value - 1;
+    return buf.subarray(start, end);
+  }
+  public toBuffer(): Buffer {
+    if (this.value === null) {
+      return Varint.encode(0);
+    }
+    const header = Varint.encode(this.value.length + 1);
+    return Buffer.concat([header, this.value]);
+  }
+}
