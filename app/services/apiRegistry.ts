@@ -21,7 +21,15 @@ export const describeTopicPartitionsKey = new pt.ApiKey({
   tagBuffer: [],
 });
 
+export const produceKey = new pt.ApiKey({
+  apiKey: 0,
+  minVersion: 0,
+  maxVersion: 11,
+  tagBuffer: [],
+});
+
 export const supportedApis = new pt.ApiKeys([
+  produceKey,
   apiVersionsKey,
   describeTopicPartitionsKey,
   fetchKey,
