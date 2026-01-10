@@ -32,6 +32,7 @@ export const ProduceRequestV11 = p.StructOf({
   topicsData: p.ArrayOf(PReqTopicData),
   tagBuffer: p.TaggedFieldsSection,
 });
+export type ProduceRequestV11 = InstanceType<typeof ProduceRequestV11>;
 
 /* Response
 
@@ -51,13 +52,13 @@ Produce Response (Version: 11) => [responses] throttle_time_ms _tagged_fields
   throttle_time_ms => INT32
 */
 
-const PResRecordError = p.StructOf({
+export const PResRecordError = p.StructOf({
   batchIndex: p.Int32B,
   batchIndexErrorMessage: p.CompactNullableString,
   tagBuffer: p.TaggedFieldsSection,
 });
 
-const PResPartitionResponse = p.StructOf({
+export const PResPartitionResponse = p.StructOf({
   index: p.Int32B,
   errorCode: p.Int16B,
   baseOffset: p.Int64B,
@@ -68,7 +69,7 @@ const PResPartitionResponse = p.StructOf({
   tagBuffer: p.TaggedFieldsSection,
 });
 
-const PResResponse = p.StructOf({
+export const PResResponse = p.StructOf({
   name: p.CompactString,
   partitionResponses: p.ArrayOf(PResPartitionResponse),
   tagBuffer: p.TaggedFieldsSection,
