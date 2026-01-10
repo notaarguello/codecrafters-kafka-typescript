@@ -23,9 +23,10 @@ export {
 } from "./fetch";
 export { UnknownRequest } from "./unknown";
 
-export { 
+export {
   PResRecordError,
   PResResponse,
   PResPartitionResponse,
-  ProduceRequestV11, 
-  ProduceResponseV11 } from "./produce";
+  ProduceRequestV11,
+  ProduceResponseV11,
+} from "./produce";
