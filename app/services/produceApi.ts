@@ -1,53 +1,83 @@
 import * as pt from "../protocol";
+import { CLUSTER_METADATA } from "./clusterMetadata";
 
 export const produceApi = (request: pt.RequestV2<pt.ProduceRequestV11>) => {
-  /* Response
-        Produce Response (Version: 11) => [responses] throttle_time_ms _tagged_fields
-        responses => name [partition_responses] _tagged_fields
-            name => COMPACT_STRING
-            partition_responses => index error_code base_offset log_append_time_ms log_start_offset [record_errors] error_message _tagged_fields
-            index => INT32
-            error_code => INT16
-            base_offset => INT64
-            log_append_time_ms => INT64
-            log_start_offset => INT64
-            record_errors => batch_index batch_index_error_message _tagged_fields
-                batch_index => INT32
-                batch_index_error_message => COMPACT_NULLABLE_STRING
-            error_message => COMPACT_NULLABLE_STRING
-        throttle_time_ms => INT32
-        The topics field has 1 element, and in that element:
-        The name field matches the topic name in the request.
-        The partitions field has 1 element, and in that element:
-        The error_code is 3 (UNKNOWN_TOPIC_OR_PARTITION).
-        The index field matches the partition in the request.
-        The base_offset field is -1.
-        The log_append_time_ms field is -1.
-        The log_start_offset field is -1.
+  /* 
+    In this stage, you'll implement the Produce response for valid topics and partitions.
 
-    */
+    Produce API Response for Valid Topics
+    When a Kafka broker receives a Produce request, it needs to validate that both the topic and partition exist. If either the topic or partition doesn't exist, it returns an appropriate error code and response.
+
+    The broker performs validation in this order:
+
+    - Topic validation: Check if the topic exists by reading the __cluster_metadata topic's log file
+    - Partition validation: If the topic exists, check if the partition exists within that topic
+    
+    ## Topic Validation
+    To validate that a topic exists, 
+    the broker reads the __cluster_metadata topic's log file, 
+    located at /tmp/kraft-combined-logs/__cluster_metadata-0/00000000000000000000.log. Inside the log file, 
+    the broker finds the topic's metadata, 
+    which is a record (inside a RecordBatch) with a payload of type TOPIC_RECORD. 
+    If there exists a TOPIC_RECORD with the given topic name and the topic ID, the topic exists.
+
+    ## Partition Validation
+    To validate that a partition exists, 
+    the broker reads the same __cluster_metadata topic's log file and finds the partition's metadata, 
+    which is a record (inside a RecordBatch) with a payload of type PARTITION_RECORD. 
+    If there exists a PARTITION_RECORD with the given partition index, 
+    the UUID of the topic it is associated with, 
+    and the UUID of the directory it is associated with, 
+    the partition exists.
+
+        const topic = reqTopicId
+        ? CLUSTER_METADATA.getTopicById(reqTopicId)
+        : undefined;
+  */
   const reqBody = request.value.body.value;
   let topics = [];
-  for (const topic of reqBody.topicsData.value) {
-    const topicName = topic.value.name.value;
+  for (const reqTopic of reqBody.topicsData.value) {
+    const reqTopicName = reqTopic.value.name.value;
+    const topic = CLUSTER_METADATA.getTopicById(reqTopicName);
+    const validPartitions = CLUSTER_METADATA.getPartitions(topic?.topicId);
     let patitions = [];
-    for (const partition of topic.value.patitionsData.value) {
-      patitions.push(
-        new pt.PResPartitionResponse({
-          index: partition.value.index.value,
-          errorCode: 3,
-          baseOffset: BigInt(-1),
-          logAppendTimeMs: BigInt(-1),
-          logStartOffset: BigInt(-1),
-          recordErrors: [],
-          errorMessage: null,
-          tagBuffer: [],
-        }),
-      );
+
+    for (const partition of reqTopic.value.patitionsData.value) {
+      const partitionId = partition.value.index.value;
+      if (
+        topic &&
+        validPartitions.some((p) => p.value.partitionId.value == partitionId)
+      ) {
+        patitions.push(
+          new pt.PResPartitionResponse({
+            index: partition.value.index.value,
+            errorCode: 0,
+            baseOffset: BigInt(0),
+            logAppendTimeMs: BigInt(-1),
+            logStartOffset: BigInt(0),
+            recordErrors: [],
+            errorMessage: null,
+            tagBuffer: [],
+          }),
+        );
+      } else {
+        patitions.push(
+          new pt.PResPartitionResponse({
+            index: partition.value.index.value,
+            errorCode: 3,
+            baseOffset: BigInt(-1),
+            logAppendTimeMs: BigInt(-1),
+            logStartOffset: BigInt(-1),
+            recordErrors: [],
+            errorMessage: null,
+            tagBuffer: [],
+          }),
+        );
+      }
     }
     topics.push(
       new pt.PResResponse({
-        name: topic.value.name.value,
+        name: reqTopicName,
         partitionResponses: patitions,
         tagBuffer: [],
       }),

@@ -51,10 +51,18 @@ export class ClusterMetadata {
     return this._topicsById.get(topicId);
   }
 
-  public getPartitions(topicId: string): p.PartitionRecord[] {
+  public getPartitions(topicId: string | undefined): p.PartitionRecord[] {
+    if (topicId === undefined) {
+      return [];
+    }
     return this._partitions.get(topicId) || [];
   }
 
+  public validatePartition(topicId: string, partitionId: number) {
+    return this.getPartitions(topicId).some(
+      (partition) => partition.value.partitionId.value == partitionId,
+    );
+  }
   public get topics(): Map<string, { topicId: string; name: string }> {
     return this._topics;
   }
