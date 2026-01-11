@@ -38,7 +38,7 @@ export const produceApi = (request: pt.RequestV2<pt.ProduceRequestV11>) => {
   let topics = [];
   for (const reqTopic of reqBody.topicsData.value) {
     const reqTopicName = reqTopic.value.name.value;
-    const topic = CLUSTER_METADATA.getTopicById(reqTopicName);
+    const topic = CLUSTER_METADATA.getTopic(reqTopicName);
     const validPartitions = CLUSTER_METADATA.getPartitions(topic?.topicId);
     let patitions = [];
 
