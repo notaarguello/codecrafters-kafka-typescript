@@ -13,17 +13,19 @@ Produce Request (Version: 11) => transactional_id acks timeout_ms [topic_data] _
       records => COMPACT_RECORDS
 */
 
-const PReqPartitionData = p.StructOf({
+export const PReqPartitionData = p.StructOf({
   index: p.Int32B,
   records: p.CompactNullableBytes,
   tagBuffer: p.TaggedFieldsSection,
 });
+export type PReqPartitionData = InstanceType<typeof PReqPartitionData>;
 
-const PReqTopicData = p.StructOf({
+export const PReqTopicData = p.StructOf({
   name: p.CompactString,
   patitionsData: p.ArrayOf(PReqPartitionData),
   tagBuffer: p.TaggedFieldsSection,
 });
+export type PReqTopicData = InstanceType<typeof PReqTopicData>;
 
 export const ProduceRequestV11 = p.StructOf({
   transactionalId: p.CompactNullableString,

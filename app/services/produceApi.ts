@@ -1,38 +1,53 @@
 import * as pt from "../protocol";
 import { CLUSTER_METADATA } from "./clusterMetadata";
+import { LOG_DIR } from "./constants";
+import { promises as fs } from "fs";
+
+export const writeRecordBatch = async (topicName: string, data: pt.PReqPartitionData) => {
+    const partitionIndex = data.value.index.value;
+    const fileName = `${LOG_DIR}/${topicName}-${partitionIndex}/00000000000000000000.log`;
+    const content = data.value.records.toBuffer()
+    try {
+        await fs.writeFile(fileName, content)
+    } catch (e) {
+        console.error('Error writing to file', e);
+    }
+};
 
 export const produceApi = (request: pt.RequestV2<pt.ProduceRequestV11>) => {
   /* 
-    In this stage, you'll implement the Produce response for valid topics and partitions.
+    in this stage, you'll implement producing a single record to disk.
 
-    Produce API Response for Valid Topics
-    When a Kafka broker receives a Produce request, it needs to validate that both the topic and partition exist. If either the topic or partition doesn't exist, it returns an appropriate error code and response.
+    Producing records
+    When a Kafka broker receives a Produce request, it needs to validate that the topic and partition exist (using the __cluster_metadata topic's log file), store the record in the appropriate log file using Kafka's on-disk format, and return a successful response.
 
-    The broker performs validation in this order:
+    The record must be persisted to the topic's log file at <log-dir>/<topic-name>-<partition-index>/00000000000000000000.log using Kafka's RecordBatch format.
 
-    - Topic validation: Check if the topic exists by reading the __cluster_metadata topic's log file
-    - Partition validation: If the topic exists, check if the partition exists within that topic
-    
-    ## Topic Validation
-    To validate that a topic exists, 
-    the broker reads the __cluster_metadata topic's log file, 
-    located at /tmp/kraft-combined-logs/__cluster_metadata-0/00000000000000000000.log. Inside the log file, 
-    the broker finds the topic's metadata, 
-    which is a record (inside a RecordBatch) with a payload of type TOPIC_RECORD. 
-    If there exists a TOPIC_RECORD with the given topic name and the topic ID, the topic exists.
+    Tests
+    The tester will execute your program like this:
 
-    ## Partition Validation
-    To validate that a partition exists, 
-    the broker reads the same __cluster_metadata topic's log file and finds the partition's metadata, 
-    which is a record (inside a RecordBatch) with a payload of type PARTITION_RECORD. 
-    If there exists a PARTITION_RECORD with the given partition index, 
-    the UUID of the topic it is associated with, 
-    and the UUID of the directory it is associated with, 
-    the partition exists.
+    $ ./your_program.sh /tmp/server.properties
+    It'll then connect to your server on port 9092 and send a Produce (v11) request with a single recordBatch containing a single record.
 
-        const topic = reqTopicId
-        ? CLUSTER_METADATA.getTopicById(reqTopicId)
-        : undefined;
+    The tester will validate that:
+
+    The first 4 bytes of your response (the "message length") are valid.
+    The correlation ID in the response header matches the correlation ID in the request header.
+    The throttle_time_ms field in the response is 0.
+    The topics field has 1 element, and in that element:
+    The name field matches the topic name in the request.
+    The partitions field has 1 element, and in that element:
+    The error_code is 0 (NO_ERROR).
+    The index field matches the partition in the request.
+    The base_offset field is 0 (signifying that this is the first record in the partition).
+    The log_append_time_ms field is -1 (signifying that the timestamp is the latest).
+    The log_start_offset field is 0.
+    The record is persisted to the appropriate log file on disk at <log-dir>/<topic-name>-<partition-index>/00000000000000000000.log.
+    Notes
+    The on-disk log files must be stored in RecordBatch (https://kafka.apache.org/41/implementation/message-format/#record-batch) format. You should write each RecordBatch from the request directly to the log file of the appropriate topic's partition.
+    The official docs for the Produce API can be found here. Make sure to scroll down to the "(Version: 11)" section.
+
+
   */
   const reqBody = request.value.body.value;
   let topics = [];

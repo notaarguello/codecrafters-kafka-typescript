@@ -14,7 +14,7 @@ export const RecordBatchHeader = p.StructOf({
   producerId: p.Int64B,
   producerEpoch: p.Int16B,
   baseSequence: p.Int32B,
-  // recordCount moved to records array prefix (Int32Array)
+  // recordCount is now represented by the array prefix (see Int32Array implementation)
 });
 export type RecordBatchHeader = InstanceType<typeof RecordBatchHeader>;
 

@@ -24,6 +24,8 @@ export {
 export { UnknownRequest } from "./unknown";
 
 export {
+  PReqPartitionData,
+  PReqTopicData,
   PResRecordError,
   PResResponse,
   PResPartitionResponse,

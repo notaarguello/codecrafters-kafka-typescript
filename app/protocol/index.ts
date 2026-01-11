@@ -16,6 +16,8 @@ export {
   PResRecordError,
   PResResponse,
   PResPartitionResponse,
+  PReqPartitionData,
+  PReqTopicData,
   ProduceRequestV11,
   ProduceResponseV11,
   type RequestBody,
