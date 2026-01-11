@@ -23,9 +23,11 @@ interface RecordBatchMap extends p.PrimitiveMap {
   records: p.Int32Array<Record>;
 }
 
+export const CompactRecords = p.Int32ArrayOf(Record);
+
 const recordBatchSchema = {
   header: RecordBatchHeader,
-  records: p.Int32ArrayOf(Record),
+  records: CompactRecords,
 };
 
 export class RecordBatch extends p.PrimitiveStruct<RecordBatchMap> {

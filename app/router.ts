@@ -5,7 +5,7 @@ import { apiVersionsApi } from "./services/apiVersionsApi";
 import { fetchApi } from "./services/fetchApi";
 import { produceApi } from "./services/produceApi";
 
-export function router(request: Buffer): pt.ResponseV1<pt.ResponseBody<any>> {
+export async function router(request: Buffer): Promise<pt.ResponseV1<pt.ResponseBody<any>>> {
   const parsedRequest = RequestFactory.fromBuffer(request);
   const apiKey = parsedRequest.value.header.value.requestApiKey.value;
   const requestHeader = parsedRequest.value.header;
@@ -16,7 +16,7 @@ export function router(request: Buffer): pt.ResponseV1<pt.ResponseBody<any>> {
   switch (apiKey) {
     case 0:
       BodyCtor = pt.ProduceResponseV11;
-      body = produceApi(parsedRequest);
+      body = await produceApi(parsedRequest);
       header = new pt.ResponseHeaderV1({
         correlationId: requestCorrelationId,
         tagBuffer: [],

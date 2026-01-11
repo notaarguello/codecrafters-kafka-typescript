@@ -2,6 +2,7 @@ export {
   RecordBatchHeader,
   RecordBatch,
   RecordBatchArray,
+  CompactRecords,
 } from "./recordBatch";
 
 export { Record } from "./record";

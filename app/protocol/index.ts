@@ -61,6 +61,7 @@ export {
   RecordBatch,
   RecordBatchArray,
   RecordBatchHeader,
+  CompactRecords,
   Record,
   RecordValue,
   RecordValueHeader,
